@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import type { ReactNode } from "react";
 import { BRAND } from "../lib/site";
 import { buildWhatsAppUrl } from "../lib/whatsapp";
@@ -71,8 +71,8 @@ export function WebNav() {
           {[
             ["Inicio", "inicio"],
             ["Planes", "planes"],
-            ["Ejemplos", "ejemplos"],
-            ["Contacto", "contacto"],
+            ["Casos", "casos"],
+            ["Contacto", "cotizar-proyecto"],
           ].map(([text, id]) => (
             <a href={`#${id}`} key={id} onClick={() => setOpen(false)}>
               {text}

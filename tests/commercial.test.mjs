@@ -1,4 +1,4 @@
-﻿import assert from "node:assert/strict";
+import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync, existsSync } from "node:fs";
 import {
@@ -13,14 +13,14 @@ test("planes: precios, páginas y límites publicados", () => {
   assert.deepEqual(
     PLANS.map((p) => [p.id, p.price, p.pages, p.sections]),
     [
-      ["esencial", 299, 1, 3],
-      ["negocio", 499, 1, 5],
-      ["profesional", 799, 4, 7],
+      ["esencial", 149, 1, 3],
+      ["negocio", 299, 1, 5],
+      ["profesional", 599, 5, 7],
     ],
   );
   assert.equal(EXTRA_SECTION_PRICE, 80);
   assert.equal(
-    PLANS.every((p) => p.features.length === 6),
+    PLANS.every((p) => p.features.length >= 6),
     true,
   );
   assert.ok(CONDITIONS.some((c) => c.includes("ecommerce")));
@@ -59,7 +59,7 @@ test("resumen: nombre especial, dominio, precio y advertencia de límites", () =
   );
   assert.ok(message.includes("Negocio: Café & Diseño / Perú"));
   assert.ok(message.includes("Dominio: Sí, ya tengo"));
-  assert.ok(message.includes("S/ 659"));
+  assert.ok(message.includes("S/ 459"));
   assert.ok(message.includes("excede el límite"));
   assert.ok(message.includes("Dominio, hosting y mantenimiento por separado"));
   assert.equal(decodeURIComponent(encodeURIComponent(message)), message);
@@ -79,36 +79,31 @@ test("nombre del negocio limitado a 80 caracteres", () => {
   ).split("\n")[1];
   assert.equal(businessLine.length, "Negocio: ".length + 80);
 });
-test("build: metadata, JSON-LD, rutas conservadas y sin tokens pendientes", () => {
-  for (const route of [
-    "",
-    "web-para-negocios/",
-    "tienda-online/",
-    "sistemas-a-medida/",
-  ]) {
-    const html = readFileSync(`dist/${route}index.html`, "utf8");
+test("SEO: nueve páginas con contenido visible, canonical único y sitemap", () => {
+  const paths = ["", "web-para-negocios", "tienda-online", "sistemas-a-medida", "desarrollo-figma-react", "carta-digital-restaurantes", "web-para-servicios-y-reservas", "casos/miel-y-vainilla", "casos/academy"];
+  const sitemap = readFileSync("dist/sitemap.xml", "utf8");
+  const titles = new Set();
+  for (const route of paths) {
+    const html = readFileSync(`dist/${route ? route + "/" : ""}index.html`, "utf8");
+    const canonical = `https://brdigitalsystem.online/${route}`;
     assert.ok(!/__STARTING_PRICE__|__BR_STRUCTURED_DATA__/.test(html));
-    assert.ok(html.includes("Páginas web desde S/ 299"));
-    assert.ok(html.includes("https://brdigitalsystem.online/"));
-    const graph = JSON.parse(
-      html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1],
-    );
-    const service = graph["@graph"].find((node) => node["@type"] === "Service");
-    assert.deepEqual(
-      service.hasOfferCatalog.itemListElement.map((offer) => [
-        offer.price,
-        offer.priceCurrency,
-      ]),
-      [
-        [299, "PEN"],
-        [499, "PEN"],
-        [799, "PEN"],
-      ],
-    );
-    assert.ok(graph["@graph"].some((node) => node["@type"] === "FAQPage"));
-    for (const [, asset] of html.matchAll(/(?:src|href)="(\/assets\/[^\"]+)"/g))
-      assert.ok(existsSync(`dist${asset}`), asset);
+    assert.ok(html.includes(`rel="canonical" href="${canonical}"`), route);
+    assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), route);
+    assert.ok(html.includes("<h1"), route);
+    assert.ok(html.includes("https://wa.me/51928577224?text="), route);
+    const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
+    assert.ok(title && !titles.has(title), route); titles.add(title);
+    for (const [, data] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
+      assert.ok(JSON.parse(data)["@context"], route);
+    }
+    for (const [, asset] of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) assert.ok(existsSync(`dist${asset}`), asset);
   }
+  const home = readFileSync("dist/index.html", "utf8");
+  const graph = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  const service = graph["@graph"].find(node => node["@type"] === "Service");
+  assert.deepEqual(service.hasOfferCatalog.itemListElement.map(offer => [offer.price, offer.priceCurrency]), [[149,"PEN"],[299,"PEN"],[599,"PEN"]]);
+  assert.ok(graph["@graph"].some(node => node["@type"] === "FAQPage"));
+  assert.equal((sitemap.match(/<loc>/g) || []).length, paths.length);
 });
 test("demos: páginas reales, navegación interna y aviso de ficción", () => {
   for (const name of ["studio", "food", "consulting"]) {

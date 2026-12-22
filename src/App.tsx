@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 import { PLANS, CONDITIONS, money } from "./data/plans";
 import type { PlanId } from "./data/plans";
@@ -12,6 +12,7 @@ import {
 import { captureUtm } from "./lib/utm";
 import { trackPageView } from "./lib/analytics";
 import WebQuote from "./components/WebQuote";
+import LeadQuote from "./components/LeadQuote";
 import { WebNav, WhatsAppLink, SitePreview } from "./components/WebUi";
 
 const benefits = [
@@ -82,24 +83,22 @@ export default function App() {
                 PERÚ
               </p>
               <h1>
-                Tu negocio merece una <span>página web profesional</span>
+                Diseño y desarrollo web <span>para convertir visitas en consultas</span>
                 <span className="yellow-dot">.</span>
               </h1>
               <p className="hero-description">
-                Presenta lo que haces y recibe consultas por WhatsApp. Creamos
-                tu página web con un diseño claro, listo para verse bien en
-                cualquier pantalla.
+                Creamos landings, tiendas y soluciones a medida para negocios en Perú. Si ya tienes una web o un diseño en Figma, también podemos ayudarte a llevarlo a producción.
               </p>
               <p className="hero-price">
                 Tu web desde <strong>{money(PLANS[0].price)}</strong>
                 <span>Pago único por desarrollo</span>
               </p>
               <div className="hero-actions">
-                <a className="button primary" href="#planes">
-                  Encuentra tu plan <span aria-hidden="true">↗</span>
+                <a className="button primary" href="#cotizar-proyecto">
+                  Solicitar cotización <span aria-hidden="true">↗</span>
                 </a>
-                <a className="text-link" href="#ejemplos">
-                  Explorar ejemplos <span aria-hidden="true">→</span>
+                <a className="text-link" href="#casos">
+                  Ver proyectos reales <span aria-hidden="true">→</span>
                 </a>
               </div>
               <p className="hero-footnote">
@@ -135,6 +134,25 @@ export default function App() {
             <span>✓ Contacto por WhatsApp</span>
           </div>
         </section>
+        <section id="casos" className="web-section case-section">
+          <div className="wrap">
+            <div className="section-heading">
+              <div><p className="eyebrow">PROYECTOS REALES · NO DEMOSTRACIONES</p><h2>Soluciones que ya puedes explorar.</h2></div>
+              <p>Proyectos propios y familiares publicados. Conoce cómo se diseñó cada experiencia; no son testimonios ni prometen resultados comerciales.</p>
+            </div>
+            <div className="case-grid">
+              <article className="case-card">
+                <div className="case-art case-miel" aria-hidden="true"><span>MIEL &amp; VAINILLA</span><strong>Del catálogo<br/>al pedido.</strong><i>Productos · WhatsApp · Delivery</i></div>
+                <div className="case-copy"><span className="tiny-label">COMERCIO DIGITAL · PASTELERÍA FAMILIAR</span><h3>Miel y Vainilla</h3><p>Catálogo por categorías, opciones de presentación, venta por mayor y consultas por WhatsApp. La solución organiza el camino del producto al pedido.</p><div className="case-actions"><a className="text-link" href="/casos/miel-y-vainilla">Ver caso ↗</a><a className="text-link" href="https://mielyvainilla.lat/" target="_blank" rel="noopener noreferrer">Visitar web ↗</a></div></div>
+              </article>
+              <article className="case-card">
+                <div className="case-art case-academy" aria-hidden="true"><span>YSACC RONCAL ACADEMY</span><strong>De aprender código<br/>a crear proyectos.</strong><i>Programas · Temario · Contacto</i></div>
+                <div className="case-copy"><span className="tiny-label">CAPTACIÓN · PROYECTO EDUCATIVO PROPIO</span><h3>Ysacc Roncal Academy</h3><p>Oferta de formación organizada por programa, temario detallado, metodología y solicitud de información. Una ruta clara desde el interés hasta el contacto.</p><div className="case-actions"><a className="text-link" href="/casos/academy">Ver caso ↗</a><a className="text-link" href="https://academy.ysaccroncal.dev/" target="_blank" rel="noopener noreferrer">Visitar web ↗</a></div></div>
+              </article>
+            </div>
+            <a className="button primary" href="#cotizar-proyecto">Quiero una solución para mi negocio ↗</a>
+          </div>
+        </section>
         <section id="servicios" className="web-section benefits-section">
           <div className="wrap">
             <p className="eyebrow">SERVICIOS PARA CRECER</p>
@@ -165,6 +183,22 @@ export default function App() {
                   <p>{text}</p>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+        <section className="web-section service-discovery" aria-labelledby="solutions-title">
+          <div className="wrap">
+            <p className="eyebrow">SOLUCIONES SEGÚN TU NECESIDAD</p>
+            <h2 id="solutions-title">Encuentra el servicio que encaja con tu negocio.</h2>
+            <div className="service-grid">
+              {[
+                ["Página web para negocios", "Servicios, horarios, confianza y contacto.", "/web-para-negocios"],
+                ["Tienda online", "Catálogo, pedidos y gestión de productos.", "/tienda-online"],
+                ["Sistemas a medida", "Automatiza tareas, integra datos y centraliza procesos.", "/sistemas-a-medida"],
+                ["Figma a React / Next.js", "Apoyo de desarrollo para agencias y diseñadores.", "/desarrollo-figma-react"],
+                ["Carta digital para restaurantes", "Carta móvil, categorías y consulta sin PDF.", "/carta-digital-restaurantes"],
+                ["Web para reservas y servicios", "Presenta zonas, disponibilidad y solicita cotización.", "/web-para-servicios-y-reservas"],
+              ].map(([title, desc, url]) => <a className="service-tile" href={url} key={url}><strong>{title} ↗</strong><p>{desc}</p></a>)}
             </div>
           </div>
         </section>
@@ -473,6 +507,7 @@ export default function App() {
             </ol>
           </div>
         </section>
+        <LeadQuote />
         <WebQuote planId={plan} onPlanChange={setPlan} />
         <section className="web-section" id="preguntas">
           <div className="wrap faq-layout">

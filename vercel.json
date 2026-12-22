@@ -13,15 +13,44 @@
     {
       "source": "/sistemas-a-medida",
       "destination": "/sistemas-a-medida/index.html"
+    },
+    {
+      "source": "/desarrollo-figma-react",
+      "destination": "/desarrollo-figma-react/index.html"
+    },
+    {
+      "source": "/carta-digital-restaurantes",
+      "destination": "/carta-digital-restaurantes/index.html"
+    },
+    {
+      "source": "/web-para-servicios-y-reservas",
+      "destination": "/web-para-servicios-y-reservas/index.html"
+    },
+    {
+      "source": "/casos/miel-y-vainilla",
+      "destination": "/casos/miel-y-vainilla/index.html"
+    },
+    {
+      "source": "/casos/academy",
+      "destination": "/casos/academy/index.html"
     }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
         {
           "key": "Permissions-Policy",
           "value": "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()"
