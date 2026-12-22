@@ -22,8 +22,12 @@ Object.defineProperty(globalThis, "navigator", {
   configurable: true,
 });
 globalThis.HTMLElement = dom.window.HTMLElement;
+globalThis.Element = dom.window.Element;
+globalThis.getComputedStyle = dom.window.getComputedStyle.bind(dom.window);
+globalThis.requestAnimationFrame = dom.window.requestAnimationFrame.bind(dom.window);
+globalThis.cancelAnimationFrame = dom.window.cancelAnimationFrame.bind(dom.window);
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
-window.matchMedia = () => ({ matches: false });
+window.matchMedia = (query) => ({ matches: false, media: query, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent() { return true; } });
 window.HTMLElement.prototype.scrollIntoView = function () {};
 const { createElement, act } = await import("react");
 const { createRoot } = await import("react-dom/client");
@@ -85,6 +89,19 @@ test("calcular extras, cambiar plan y rechazar cantidades inválidas", async () 
     document.querySelector(".quote-total").textContent.includes("S/ 839"),
   );
   assert.equal(document.querySelector(".quote-card button").disabled, false);
+});
+test("estudio interactivo: cambia la solución y conserva un único estado activo", async () => {
+  const modes = [...document.querySelectorAll(".studio-tabs button")];
+  assert.equal(modes.length, 3);
+  assert.equal(modes[0].getAttribute("aria-pressed"), "true");
+  await click(modes[1]);
+  assert.equal(modes[1].getAttribute("aria-pressed"), "true");
+  assert.equal(modes[0].getAttribute("aria-pressed"), "false");
+  assert.match(document.querySelector(".studio-caption").textContent, /catálogo hasta el pedido/);
+  await click(modes[2]);
+  assert.equal(modes[2].getAttribute("aria-pressed"), "true");
+  assert.match(document.querySelector(".studio-caption").textContent, /organizar la operación/);
+  await click(modes[0]);
 });
 test("menú móvil: estado expandido, Escape y cierre al navegar", async () => {
   const toggle = document.querySelector(".menu-toggle");

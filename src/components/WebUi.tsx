@@ -70,6 +70,7 @@ export function WebNav() {
         >
           {[
             ["Inicio", "inicio"],
+            ["Servicios", "servicios"],
             ["Planes", "planes"],
             ["Casos", "casos"],
             ["Contacto", "cotizar-proyecto"],
