@@ -79,8 +79,8 @@ test("nombre del negocio limitado a 80 caracteres", () => {
   ).split("\n")[1];
   assert.equal(businessLine.length, "Negocio: ".length + 80);
 });
-test("SEO: nueve páginas con contenido visible, canonical único y sitemap", () => {
-  const paths = ["", "web-para-negocios", "tienda-online", "sistemas-a-medida", "desarrollo-figma-react", "carta-digital-restaurantes", "web-para-servicios-y-reservas", "casos/miel-y-vainilla", "casos/academy"];
+test("SEO: quince páginas con contenido visible, canonical único y sitemap", () => {
+  const paths = ["", "web-para-negocios", "tienda-online", "sistemas-a-medida", "desarrollo-figma-react", "carta-digital-restaurantes", "web-para-servicios-y-reservas", "casos/miel-y-vainilla", "casos/academy", "casos/hogar-en-calma", "casos/rusbe-nails", "casos/nexodistrito", "web-para-pastelerias", "web-para-salones-de-belleza", "web-para-inmobiliarias"];
   const sitemap = readFileSync("dist/sitemap.xml", "utf8");
   const titles = new Set();
   for (const route of paths) {
@@ -129,4 +129,21 @@ test("home: destinos de navegación, teléfono conservado y sin almacenamiento d
         "encodeURIComponent",
       ),
   );
+});
+
+test("nuevas soluciones y casos: enlaces navegables, ejemplos y CTAs por ruta", () => {
+  const home = readFileSync("dist/index.html", "utf8");
+  const paths = ["/casos/hogar-en-calma", "/casos/rusbe-nails", "/casos/nexodistrito", "/web-para-pastelerias", "/web-para-salones-de-belleza", "/web-para-inmobiliarias"];
+  const routes = JSON.parse(readFileSync("vercel.json", "utf8")).rewrites;
+  for (const route of paths) {
+    assert.ok(home.includes(`href="${route}"`), route);
+    assert.ok(routes.some(rewrite => rewrite.source === route && rewrite.destination === `${route}/index.html`), route);
+    const html = readFileSync(`dist${route}/index.html`, "utf8");
+    const whatsapp = html.match(/href="(https:\/\/wa\.me\/51928577224\?text=[^"]+)"/)?.[1];
+    assert.ok(whatsapp && new URL(whatsapp).searchParams.get("text").includes("Llegué desde:"));
+    for (const [, href] of html.matchAll(/href="(\/[^"#?]+)"/g)) {
+      assert.ok(existsSync(`dist${href}`) || existsSync(`dist${href}/index.html`), href);
+    }
+  }
+  for (const link of ["https://hogarencalma.vercel.app/", "https://rusbe-nails.vercel.app/", "https://nexodistrito.lat/"]) assert.ok(home.includes(`href="${link}"`));
 });
