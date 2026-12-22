@@ -33,6 +33,30 @@
     {
       "source": "/casos/academy",
       "destination": "/casos/academy/index.html"
+    },
+    {
+      "source": "/casos/hogar-en-calma",
+      "destination": "/casos/hogar-en-calma/index.html"
+    },
+    {
+      "source": "/casos/rusbe-nails",
+      "destination": "/casos/rusbe-nails/index.html"
+    },
+    {
+      "source": "/casos/nexodistrito",
+      "destination": "/casos/nexodistrito/index.html"
+    },
+    {
+      "source": "/web-para-pastelerias",
+      "destination": "/web-para-pastelerias/index.html"
+    },
+    {
+      "source": "/web-para-salones-de-belleza",
+      "destination": "/web-para-salones-de-belleza/index.html"
+    },
+    {
+      "source": "/web-para-inmobiliarias",
+      "destination": "/web-para-inmobiliarias/index.html"
     }
   ],
   "headers": [

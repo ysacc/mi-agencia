@@ -7,11 +7,13 @@ import { trackWhatsAppClick } from "../lib/analytics";
 export function WhatsAppLink({
   children,
   location,
+  service = "Páginas web",
   className = "button primary",
   message = "Hola BR Digital System, quiero una página web para mi negocio.",
 }: {
   children: ReactNode;
   location: string;
+  service?: string;
   className?: string;
   message?: string;
 }) {
@@ -26,7 +28,7 @@ export function WhatsAppLink({
         trackWhatsAppClick({
           page: window.location.pathname,
           location,
-          service: "Páginas web",
+          service,
         })
       }
     >

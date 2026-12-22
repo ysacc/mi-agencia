@@ -16,8 +16,9 @@ import { trackPageView } from "./lib/analytics";
 import WebQuote from "./components/WebQuote";
 import LeadQuote from "./components/LeadQuote";
 import { WebNav, WhatsAppLink, SitePreview } from "./components/WebUi";
-import { PremiumVisual, CaseVisual, TechRibbon } from "./components/PremiumVisual";
+import { PremiumVisual, CaseVisual, ProjectCaseVisual, TechRibbon } from "./components/PremiumVisual";
 import { ArrowUpRight, Globe, ShoppingBag, Workflow, PenTool, Utensils, CalendarDays } from "lucide-react";
+import { projectCases, quickOffers, sectorLinks } from "./data/growth";
 
 const benefits = [
   [
@@ -116,11 +117,17 @@ export default function App() {
             <TechRibbon />
           </div>
         </section>
+        <section id="ofertas" className="web-section growth-offers">
+          <div className="wrap">
+            <div className="section-heading"><div><p className="eyebrow">EMPIEZA POR UN ENTREGABLE</p><h2>Elige por dónde comenzar.</h2></div><p>Propuestas por alcance, sin comprometer funciones, plazos ni precio antes de revisar lo que necesitas.</p></div>
+            <div className="growth-offer-grid">{quickOffers.map((offer,index)=>{const Icon=[PenTool,Globe,Workflow][index];return <article className="growth-offer" key={offer.name}><span className="growth-icon"><Icon size={25}/></span><h3>{offer.name}</h3><p>{offer.description}</p><p className="growth-brief">{offer.brief}</p><WhatsAppLink className="button primary full" location="oferta_rapida" service={offer.service} message={`Hola BR Digital System, quiero cotizar: ${offer.name}. Me gustaría revisar el alcance y presupuesto de mi proyecto.`} >Cotizar por WhatsApp ↗</WhatsAppLink><a className="text-link" href={offer.detail}>Ver alcance ↗</a></article>})}</div>
+          </div>
+        </section>
         <section id="casos" className="web-section case-section">
           <div className="wrap">
             <div className="section-heading">
               <div><p className="eyebrow">PROYECTOS REALES · NO DEMOSTRACIONES</p><h2>Nuestro trabajo, en el mundo real.</h2></div>
-              <p>Proyectos propios y familiares publicados. Explora cómo convertimos necesidades de negocio en experiencias digitales reales.</p>
+              <p>Proyectos publicados, propios y de negocios reales. Explora cómo convertimos necesidades de negocio en experiencias digitales reales.</p>
             </div>
             <div className="case-grid">
               <article className="case-card">
@@ -131,6 +138,10 @@ export default function App() {
                 <CaseVisual kind="academy" />
                 <div className="case-copy"><span className="tiny-label">CAPTACIÓN · PROYECTO EDUCATIVO PROPIO</span><h3>Ysacc Roncal Academy</h3><p>Oferta de formación organizada por programa, temario detallado, metodología y solicitud de información. Una ruta clara desde el interés hasta el contacto.</p><div className="case-actions"><a className="text-link" href="/casos/academy">Ver caso ↗</a><a className="text-link" href="https://academy.ysaccroncal.dev/" target="_blank" rel="noopener noreferrer">Visitar web ↗</a></div></div>
               </article>
+              {projectCases.map(project => <article className="case-card" key={project.kind}>
+                <ProjectCaseVisual project={project} />
+                <div className="case-copy"><span className="tiny-label">{project.category}</span><h3>{project.name}</h3><p>{project.description}</p><div className="case-actions"><a className="text-link" href={project.detail}>Ver caso ↗</a><a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer">Visitar web ↗</a></div></div>
+              </article>)}
             </div>
             <a className="button primary" href="#cotizar-proyecto">Quiero una solución para mi negocio ↗</a>
           </div>
@@ -182,6 +193,12 @@ export default function App() {
                 ["Web para reservas y servicios", "Presenta zonas, disponibilidad y solicita cotización.", "/web-para-servicios-y-reservas"],
               ].map(([title, desc, url], index) => { const Icon = [Globe, ShoppingBag, Workflow, PenTool, Utensils, CalendarDays][index]; return <a className="service-tile" href={url} key={url}><div className="service-tile-top"><span className="service-tile-icon"><Icon size={25}/></span><ArrowUpRight size={19}/></div><strong>{title}</strong><p>{desc}</p><span className="tile-caption">Explorar solución</span></a>; })}
             </div>
+          </div>
+        </section>
+        <section id="sectores" className="web-section growth-sectors">
+          <div className="wrap">
+            <div className="section-heading"><div><p className="eyebrow">SOLUCIONES POR SECTOR</p><h2>Una web que entiende tu día a día.</h2></div><p>Descubre qué información, funcionalidades y pasos de cotización necesita tu tipo de negocio.</p></div>
+            <div className="sector-grid">{sectorLinks.map(([title,desc,url])=><a href={url} className="sector-link" key={url}><div><strong>{title}</strong><span>{desc}</span></div><ArrowUpRight size={21}/></a>)}</div>
           </div>
         </section>
         <section id="planes" className="web-section">
