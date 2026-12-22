@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import "@fontsource-variable/manrope/index.css";
+import "./Premium.css";
 import { PLANS, CONDITIONS, money } from "./data/plans";
 import type { PlanId } from "./data/plans";
 import { WEB_FAQ } from "./data/webFaq";
@@ -14,6 +16,8 @@ import { trackPageView } from "./lib/analytics";
 import WebQuote from "./components/WebQuote";
 import LeadQuote from "./components/LeadQuote";
 import { WebNav, WhatsAppLink, SitePreview } from "./components/WebUi";
+import { PremiumVisual, CaseVisual, TechRibbon } from "./components/PremiumVisual";
+import { ArrowUpRight, Globe, ShoppingBag, Workflow, PenTool, Utensils, CalendarDays } from "lucide-react";
 
 const benefits = [
   [
@@ -83,14 +87,13 @@ export default function App() {
                 PERÚ
               </p>
               <h1>
-                Diseño y desarrollo web <span>para convertir visitas en consultas</span>
-                <span className="yellow-dot">.</span>
+                Diseño que conecta. <span>Tecnología que impulsa.</span>
               </h1>
               <p className="hero-description">
-                Creamos landings, tiendas y soluciones a medida para negocios en Perú. Si ya tienes una web o un diseño en Figma, también podemos ayudarte a llevarlo a producción.
+                Agencia de diseño y desarrollo web en Perú. Creamos interfaces, tiendas y sistemas a medida para que tu marca destaque y convierta visitas en oportunidades.
               </p>
               <p className="hero-price">
-                Tu web desde <strong>{money(PLANS[0].price)}</strong>
+                Planes web desde <strong>{money(PLANS[0].price)}</strong>
                 <span>Pago único por desarrollo</span>
               </p>
               <div className="hero-actions">
@@ -106,47 +109,26 @@ export default function App() {
               </p>
             </div>
             <div className="hero-visual">
-              <div className="visual-tag">
-                <span className="status-dot" /> TU PRÓXIMA PRESENCIA DIGITAL
-              </div>
-              <SitePreview />
-              <div className="visual-caption">
-                <span className="caption-icon" aria-hidden="true">
-                  ↗
-                </span>
-                <div>
-                  <strong>Tu negocio, con su propio espacio.</strong>
-                  <span>Diseño adaptable · Contacto directo</span>
-                </div>
-                <span className="caption-check" aria-hidden="true">
-                  ✓
-                </span>
-              </div>
-              <span className="demo-disclaimer">
-                Vista ilustrativa de diseño · No es un proyecto de cliente
-              </span>
+              <PremiumVisual />
             </div>
           </div>
           <div className="hero-strip wrap">
-            <span>DISEÑADO PARA EMPRENDER</span>
-            <span>✓ Precios claros</span>
-            <span>✓ Adaptado a celulares</span>
-            <span>✓ Contacto por WhatsApp</span>
+            <TechRibbon />
           </div>
         </section>
         <section id="casos" className="web-section case-section">
           <div className="wrap">
             <div className="section-heading">
-              <div><p className="eyebrow">PROYECTOS REALES · NO DEMOSTRACIONES</p><h2>Soluciones que ya puedes explorar.</h2></div>
-              <p>Proyectos propios y familiares publicados. Conoce cómo se diseñó cada experiencia; no son testimonios ni prometen resultados comerciales.</p>
+              <div><p className="eyebrow">PROYECTOS REALES · NO DEMOSTRACIONES</p><h2>Nuestro trabajo, en el mundo real.</h2></div>
+              <p>Proyectos propios y familiares publicados. Explora cómo convertimos necesidades de negocio en experiencias digitales reales.</p>
             </div>
             <div className="case-grid">
               <article className="case-card">
-                <div className="case-art case-miel" aria-hidden="true"><span>MIEL &amp; VAINILLA</span><strong>Del catálogo<br/>al pedido.</strong><i>Productos · WhatsApp · Delivery</i></div>
+                <CaseVisual kind="miel" />
                 <div className="case-copy"><span className="tiny-label">COMERCIO DIGITAL · PASTELERÍA FAMILIAR</span><h3>Miel y Vainilla</h3><p>Catálogo por categorías, opciones de presentación, venta por mayor y consultas por WhatsApp. La solución organiza el camino del producto al pedido.</p><div className="case-actions"><a className="text-link" href="/casos/miel-y-vainilla">Ver caso ↗</a><a className="text-link" href="https://mielyvainilla.lat/" target="_blank" rel="noopener noreferrer">Visitar web ↗</a></div></div>
               </article>
               <article className="case-card">
-                <div className="case-art case-academy" aria-hidden="true"><span>YSACC RONCAL ACADEMY</span><strong>De aprender código<br/>a crear proyectos.</strong><i>Programas · Temario · Contacto</i></div>
+                <CaseVisual kind="academy" />
                 <div className="case-copy"><span className="tiny-label">CAPTACIÓN · PROYECTO EDUCATIVO PROPIO</span><h3>Ysacc Roncal Academy</h3><p>Oferta de formación organizada por programa, temario detallado, metodología y solicitud de información. Una ruta clara desde el interés hasta el contacto.</p><div className="case-actions"><a className="text-link" href="/casos/academy">Ver caso ↗</a><a className="text-link" href="https://academy.ysaccroncal.dev/" target="_blank" rel="noopener noreferrer">Visitar web ↗</a></div></div>
               </article>
             </div>
@@ -198,7 +180,7 @@ export default function App() {
                 ["Figma a React / Next.js", "Apoyo de desarrollo para agencias y diseñadores.", "/desarrollo-figma-react"],
                 ["Carta digital para restaurantes", "Carta móvil, categorías y consulta sin PDF.", "/carta-digital-restaurantes"],
                 ["Web para reservas y servicios", "Presenta zonas, disponibilidad y solicita cotización.", "/web-para-servicios-y-reservas"],
-              ].map(([title, desc, url]) => <a className="service-tile" href={url} key={url}><strong>{title} ↗</strong><p>{desc}</p></a>)}
+              ].map(([title, desc, url], index) => { const Icon = [Globe, ShoppingBag, Workflow, PenTool, Utensils, CalendarDays][index]; return <a className="service-tile" href={url} key={url}><div className="service-tile-top"><span className="service-tile-icon"><Icon size={25}/></span><ArrowUpRight size={19}/></div><strong>{title}</strong><p>{desc}</p><span className="tile-caption">Explorar solución</span></a>; })}
             </div>
           </div>
         </section>
