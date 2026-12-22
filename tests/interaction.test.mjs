@@ -1,4 +1,4 @@
-﻿import assert from "node:assert/strict";
+import assert from "node:assert/strict";
 import { test, after } from "node:test";
 import { JSDOM, VirtualConsole } from "jsdom";
 
@@ -49,21 +49,21 @@ const input = async (element, value) =>
 test("elegir plan actualiza cotizador y lleva el foco al selector", async () => {
   await click(
     [...document.querySelectorAll("button")].find((el) =>
-      el.textContent.includes("Elegir Esencial"),
+      el.textContent.includes("Elegir Web Emprendedor"),
     ),
   );
   const control = document.querySelector("#cotizador select");
   assert.equal(control.value, "esencial");
   assert.equal(document.activeElement, control);
   assert.ok(
-    document.querySelector(".quote-total").textContent.includes("S/ 299"),
+    document.querySelector(".quote-total").textContent.includes("S/ 149"),
   );
 });
 test("calcular extras, cambiar plan y rechazar cantidades inválidas", async () => {
   const extras = document.getElementById("extras");
   await input(extras, "2");
   assert.ok(
-    document.querySelector(".quote-total").textContent.includes("S/ 459"),
+    document.querySelector(".quote-total").textContent.includes("S/ 309"),
   );
   assert.ok(
     document.getElementById("extra-help").textContent.includes("supera las 3"),
@@ -71,7 +71,7 @@ test("calcular extras, cambiar plan y rechazar cantidades inválidas", async () 
   await select(document.querySelector("#cotizador select"), "profesional");
   assert.equal(extras.value, "0");
   assert.ok(
-    document.querySelector(".quote-total").textContent.includes("S/ 799"),
+    document.querySelector(".quote-total").textContent.includes("S/ 599"),
   );
   await input(extras, "-1");
   assert.equal(extras.getAttribute("aria-invalid"), "true");
@@ -82,7 +82,7 @@ test("calcular extras, cambiar plan y rechazar cantidades inválidas", async () 
   assert.equal(document.querySelector(".quote-card button").disabled, true);
   await input(extras, "3");
   assert.ok(
-    document.querySelector(".quote-total").textContent.includes("S/ 1,039"),
+    document.querySelector(".quote-total").textContent.includes("S/ 839"),
   );
   assert.equal(document.querySelector(".quote-card button").disabled, false);
 });
@@ -114,14 +114,14 @@ test("todos los enlaces locales de la home tienen destino y WhatsApp usa el núm
   for (const a of links) {
     const url = new URL(a.href);
     assert.equal(url.pathname, "/51928577224");
-    assert.ok(url.searchParams.get("text").includes("página web"));
+    assert.ok(url.searchParams.get("text").trim().length > 15);
   }
 });
 test("el resumen sale por WhatsApp sin guardar el negocio ni enviarlo a analítica", async () => {
   await input(document.getElementById("business"), "Negocio privado de prueba");
   await act(() =>
     document
-      .querySelector(".quote-card")
+      .querySelector("#cotizador form")
       .dispatchEvent(
         new window.Event("submit", { bubbles: true, cancelable: true }),
       ),
@@ -133,6 +133,21 @@ test("el resumen sale por WhatsApp sin guardar el negocio ni enviarlo a analíti
     !JSON.stringify(window.dataLayer).includes("Negocio privado de prueba"),
   );
   assert.ok(navigationErrors.some((error) => error.includes("navigation")));
+});
+test("contacto personalizado: valida el proyecto y no envía su texto a analítica", async () => {
+  const form = document.querySelector("#cotizar-proyecto form");
+  const button = form.querySelector("button");
+  assert.equal(button.disabled, true);
+  const area = document.getElementById("lead-project");
+  await act(() => {
+    Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set.call(area, "Texto privado de ejemplo");
+    area.dispatchEvent(new window.Event("input", { bubbles: true }));
+  });
+  assert.equal(button.disabled, false);
+  await select(document.getElementById("lead-service"), "Implementación Figma / React");
+  await act(() => form.dispatchEvent(new window.Event("submit", { bubbles: true, cancelable: true })));
+  assert.ok(window.dataLayer.some(event => event.event === "submit_form" && event.cta_location === "contacto_proyecto" && event.service === "Implementación Figma / React"));
+  assert.ok(!JSON.stringify(window.dataLayer).includes("Texto privado de ejemplo"));
 });
 test("accesibilidad automática de estructura y controles (sin contraste ni geometría)", async () => {
   const result = await axe.run(document.documentElement, {

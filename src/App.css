@@ -1490,3 +1490,36 @@ summary:focus-visible {
     animation: none !important;
   }
 }
+
+/* Business case studies + direct project enquiry */
+.case-section { background: #fff; }
+.case-grid, .service-grid { display: grid; gap: 24px; margin: 32px 0; }
+.case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.case-card { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px #1323400b; }
+.case-art { padding: clamp(26px,4vw,54px); min-height: 236px; display: flex; flex-direction: column; justify-content: space-around; gap: 24px; }
+.case-art span { font-size: .69rem; font-weight: 800; letter-spacing: .12em; }
+.case-art strong { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -.055em; }
+.case-art i { font-style: normal; font-size: .8rem; }
+.case-miel { background: linear-gradient(135deg,#fff2dd,#ffd9aa); color:#613820; }
+.case-academy { background: radial-gradient(ellipse at right top,#315d95,#091a32 68%); color:#fff; }
+.case-copy { padding: 26px; }
+.case-copy h3 { margin: 10px 0; }
+.case-copy p { margin-bottom: 12px; }
+.case-actions { display: flex; gap: 22px; flex-wrap: wrap; }
+.case-actions a { color:#1342be; }
+.service-discovery { background:#f7f9fd; padding-top:64px; padding-bottom:64px; }
+.service-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.service-tile { padding: 22px; border:1px solid var(--line); border-radius:10px; background:white; }
+.service-tile:hover { border-color:var(--blue); box-shadow:0 6px 20px #1323400b; }
+.service-tile strong { font-size: 1.1rem; }
+.service-tile p { margin: 9px 0 0; }
+.lead-section { background: #eaf0fb; }
+.lead-layout { display:grid; grid-template-columns: 1fr 1fr; gap: clamp(24px,5vw,70px); align-items:center; }
+.lead-layout h2 { margin-bottom:22px; }
+.lead-layout a { color:#1342be; overflow-wrap:anywhere; }
+.lead-card { display:flex; flex-direction:column; gap:10px; background:white; border:1px solid var(--line); border-radius:12px; padding:clamp(20px,4vw,36px); }
+.lead-card label { font-weight:650; color:var(--navy); }
+.lead-card select { font:inherit; background:white; color:var(--navy); border:1px solid #bac8dd; border-radius:6px; padding:10px; width:100%; }
+.lead-card textarea { font:inherit; color:var(--navy); border:1px solid #bac8dd; border-radius:6px; padding:10px; resize:vertical; width:100%; }
+.lead-card button { margin-top:10px; }
+@media(max-width:760px) { .case-grid,.service-grid,.lead-layout { grid-template-columns:1fr; } .case-art { min-height:190px; } .case-copy { padding:20px; } }
