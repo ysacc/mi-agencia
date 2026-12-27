@@ -15,6 +15,7 @@ import { captureUtm } from "./lib/utm";
 import { trackPageView } from "./lib/analytics";
 import WebQuote from "./components/WebQuote";
 import LeadQuote from "./components/LeadQuote";
+import CommercialVideos from "./components/CommercialVideos";
 import { WebNav, WhatsAppLink, SitePreview } from "./components/WebUi";
 import { PremiumVisual, CaseVisual, ProjectCaseVisual, TechRibbon } from "./components/PremiumVisual";
 import { ArrowUpRight, Globe, ShoppingBag, Workflow, PenTool, Utensils, CalendarDays } from "lucide-react";
@@ -146,6 +147,7 @@ export default function App() {
             <a className="button primary" href="#cotizar-proyecto">Quiero una solución para mi negocio ↗</a>
           </div>
         </section>
+        <CommercialVideos />
         <section id="servicios" className="web-section benefits-section">
           <div className="wrap">
             <p className="eyebrow">SERVICIOS PARA CRECER</p>

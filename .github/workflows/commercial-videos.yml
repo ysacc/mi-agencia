@@ -1,0 +1,88 @@
+name: Videos comerciales BR
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Publicar/actualizar o retirar del catálogo (solo videos previamente aprobados)"
+        type: choice
+        required: true
+        options: [publish, unpublish]
+      video_id:
+        description: "Identificador único, ej. conoce-br-digital"
+        required: true
+        type: string
+      title:
+        description: "Título (para publicar)"
+        type: string
+        required: false
+      description:
+        description: "Descripción (para publicar)"
+        type: string
+        required: false
+      language:
+        description: "Idioma"
+        type: choice
+        options: [es-PE, es, en, de]
+        default: es-PE
+        required: true
+      video_url:
+        description: "URL HTTPS directa pública MP4/WebM o /videos/archivo.mp4 existente"
+        type: string
+        required: false
+      poster_url:
+        description: "URL HTTPS directa pública o /images/archivo.webp existente"
+        type: string
+        required: false
+      captions_url:
+        description: "Subtítulos VTT (opcional)"
+        type: string
+        required: false
+      approved:
+        description: "Confirmo revisión del video y autorización para publicar/retirar"
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: br-commercial-video-catalog
+  cancel-in-progress: false
+jobs:
+  manage-catalog:
+    if: github.ref == 'refs/heads/main' && inputs.approved
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar y modificar catálogo
+        env:
+          OPERATION: ${{ inputs.operation }}
+          VIDEO_ID: ${{ inputs.video_id }}
+          VIDEO_TITLE: ${{ inputs.title }}
+          VIDEO_DESCRIPTION: ${{ inputs.description }}
+          VIDEO_LANGUAGE: ${{ inputs.language }}
+          VIDEO_URL: ${{ inputs.video_url }}
+          VIDEO_POSTER: ${{ inputs.poster_url }}
+          VIDEO_CAPTIONS: ${{ inputs.captions_url }}
+        run: |
+          if [ "$OPERATION" = "publish" ]; then
+            npm run videos -- publish-url --confirm
+          elif [ "$OPERATION" = "unpublish" ]; then
+            npm run videos -- unpublish "$VIDEO_ID" --confirm
+          else
+            exit 1
+          fi
+          npm run videos -- validate
+      - name: Guardar en repositorio autorizado
+        run: |
+          if git diff --quiet -- public/videos/catalog.json; then
+            echo "Sin cambios";
+            exit 0;
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- public/videos/catalog.json
+          git commit -m "Actualiza el catálogo de videos comerciales"
+          git push origin HEAD:main

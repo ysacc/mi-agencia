@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc -b",
+    "videos": "node --experimental-strip-types scripts/videos.mjs",
     "test": "node tests/prepare.mjs && node --experimental-strip-types --test tests/*.test.mjs",
     "format": "prettier --write src/App.tsx src/App.css src/main.tsx src/components/WebUi.tsx src/components/WebQuote.tsx src/data/plans.ts src/data/webFaq.ts vite.config.ts tests public/demos"
   },
