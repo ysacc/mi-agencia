@@ -25,3 +25,6 @@ dist-ssr
 
 .npm-cache/
 .test-dist/
+
+# Local, unpublished video drafts and media (never deploy)
+.video-drafts/

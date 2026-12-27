@@ -1,4 +1,4 @@
-﻿# BR Digital System
+# BR Digital System
 
 Web comercial de páginas web para emprendedores y pequeñas empresas de Perú. React 19, TypeScript y Vite; configuración de Vercel conservada. No se ha desplegado el rediseño.
 
@@ -48,3 +48,7 @@ Se mantienen el teléfono comercial, correo, redes, utilidades de WhatsApp, even
 5. Para otro hosting estático, publicar el contenido de `dist/` y reproducir los rewrites existentes si se necesitan las rutas sin `index.html`. No subir `node_modules`, `.npm-cache` ni `.test-dist`.
 
 No se ejecutaron deploy, push ni cambios en la configuración remota.
+
+## Videos comerciales
+
+Consulta [la guía del módulo de videos](docs/videos-comerciales.md) para gestionar borradores, publicar y retirar clips mediante GitHub o el flujo local. No se requiere un backend nuevo.
