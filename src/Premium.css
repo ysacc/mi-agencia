@@ -32,3 +32,16 @@
 .real-site-capture:hover .real-site-caption { background: #eaf0ff; }
 .real-site-capture:focus-visible { outline: 3px solid #244fe1; outline-offset: -3px; }
 @media(max-width:760px) { .case-grid { grid-template-columns: 1fr; } .real-site-caption { padding: 10px 14px; font-size: .66rem; } }
+
+/* Distinct, fully designed demo experiences. */
+.demo-card{background:#fff;box-shadow:0 12px 35px #172a4310;transition:transform .25s,box-shadow .25s}
+.demo-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px #172a4320}
+.demo-preview-link{display:block;position:relative;overflow:hidden;background:#e5e7e8}
+.demo-live-preview{height:290px;overflow:hidden;pointer-events:none}
+.demo-live-preview iframe{width:400%;height:1160px;transform:scale(.25);transform-origin:top left;border:0;display:block}
+.demo-preview-overlay{position:absolute;inset:auto 16px 16px auto;display:flex;align-items:center;gap:12px;background:#fffef4;color:#152b42;padding:10px 14px;font-size:.72rem;font-weight:800;box-shadow:0 5px 15px #0002;transition:background .2s}
+.demo-preview-link:hover .demo-preview-overlay{background:#d7ff64}
+.demo-card .example-info{padding:26px}.demo-card .example-info h3{font-size:1.85rem;letter-spacing:-.05em;margin:10px 0}.demo-card .example-info p{min-height:66px;font-size:.85rem;line-height:1.7}.demo-card .tiny-label{text-transform:uppercase;font-size:.59rem;letter-spacing:.1em}.demo-card-studio .example-info h3,.demo-card-food .example-info h3{font-family:Georgia,serif;font-weight:400}.demo-card-studio .tiny-label{color:#69745e}.demo-card-food .tiny-label{color:#9e5035}.demo-card-consulting .tiny-label{color:#345c70}
+@media(max-width:1050px) and (min-width:761px){.example-grid{grid-template-columns:1fr}.demo-live-preview{height:360px}.demo-live-preview iframe{width:250%;height:900px;transform:scale(.4)}.demo-card .example-info p{min-height:0}}
+@media(max-width:760px){.demo-live-preview{height:280px}.demo-live-preview iframe{height:1120px}.demo-card .example-info p{min-height:0}.demo-card .example-info{padding:23px}}
+@media(prefers-reduced-motion:reduce){.demo-card:hover{transform:none}}

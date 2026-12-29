@@ -403,6 +403,30 @@ export default function App() {
             </div>
           </section>
         ))}
+        <section id="ejemplos" className="web-section examples-section">
+          <div className="wrap">
+            <div className="section-heading">
+              <div><p className="eyebrow">TRES MARCAS. TRES UNIVERSOS.</p><h2>Imagina lo que podemos<br />crear para tu negocio.</h2></div>
+              <p>Explora las demos completas: diseño, contenido y navegación pensados para cada tipo de marca.</p>
+            </div>
+            <div className="example-grid">
+              {([
+                ["studio", "Áurea", "Estudio de interiores", "Una mirada editorial: luz, materiales y espacios que transmiten calma."],
+                ["food", "Mesa", "Restaurante de temporada", "Una experiencia cálida con fotografía gastronómica y carta navegable."],
+                ["consulting", "Norte", "Estrategia y consultoría", "Una presencia clara y sobria que convierte experiencia en confianza."],
+              ] as const).map(([variant, title, category, text]) => (
+                <article className={`example-card demo-card demo-card-${variant}`} key={variant}>
+                  <a className="demo-preview-link" href={`/demos/${variant}.html`} target="_blank" rel="noopener noreferrer" aria-label={`Explorar demo de ${title} (abre en otra pestaña)`}>
+                    <div className="demo-live-preview" aria-hidden="true"><iframe src={`/demos/${variant}.html`} title={`Vista previa de ${title}`} loading="lazy" tabIndex={-1} /></div>
+                    <span className="demo-preview-overlay">Explorar demo <ArrowUpRight size={18}/></span>
+                  </a>
+                  <div className="example-info"><span className="tiny-label">{category}</span><h3>{title}</h3><p>{text}</p><a className="text-link" href={`/demos/${variant}.html`} target="_blank" rel="noopener noreferrer">Ver demo completa <ArrowUpRight size={16}/></a></div>
+                </article>
+              ))}
+            </div>
+            <p className="examples-note">Conceptos de marca creados por BR Digital System para mostrar distintas direcciones de diseño. Explora e interactúa con cada propuesta.</p>
+          </div>
+        </section>
         <section className="web-section benefits-section">
           <div className="wrap">
             <p className="eyebrow">MÁS CERCA DE TUS CLIENTES</p>
