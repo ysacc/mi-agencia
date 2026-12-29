@@ -181,7 +181,7 @@ export default function App() {
             </div>
           </div>
         </section>
-        <section className="web-section service-discovery" aria-labelledby="solutions-title">
+        <section id="soluciones" className="web-section service-discovery" aria-labelledby="solutions-title">
           <div className="wrap">
             <p className="eyebrow">SOLUCIONES SEGÚN TU NECESIDAD</p>
             <h2 id="solutions-title">Encuentra el servicio que encaja con tu negocio.</h2>
