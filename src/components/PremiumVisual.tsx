@@ -51,27 +51,19 @@ export function PremiumVisual() {
   </MotionConfig>;
 }
 
+function RealSiteCapture({ kind, name, url, domain }: { kind: string; name: string; url: string; domain: string }) {
+  return <a className="real-site-capture" href={url} target="_blank" rel="noopener noreferrer" aria-label={`Visitar la web de ${name} (abre en otra pestaña)`}>
+    <img src={`/images/portfolio/${kind}-real.png`} alt={`Captura real de la página de inicio de ${name}`} width={1849} height={886} loading="lazy" decoding="async" />
+    <span className="real-site-caption"><span>{domain}</span><span>Visitar web <ArrowUpRight size={15}/></span></span>
+  </a>;
+}
+
 export function CaseVisual({ kind }: { kind: "miel" | "academy" }) {
-  const miel = kind === "miel";
-  return <div className={`portfolio-art portfolio-${kind}`} aria-hidden="true">
-    <span className="portfolio-label">{miel ? "Comercio digital / 01" : "Edtech / 02"}</span>
-    <div className="portfolio-window">
-      <div className="portfolio-browser"><span>● ● ●</span><small>{miel ? "mielyvainilla.lat" : "academy.ysaccroncal.dev"}</small><ArrowUpRight size={15}/></div>
-      {miel ? <div className="portfolio-miel-body"><div><small>PASTELERÍA ARTESANAL</small><b>Momentos<br />especiales.</b><i>Ver productos ↗</i></div><img src="/images/portfolio/miel-hero.webp" alt="" width={640} height={408} loading="lazy" /></div> : <div className="portfolio-academy-body"><div><small>FORMACIÓN PRÁCTICA</small><b>Aprende.<br />Construye.<br /><em>Publica.</em></b><i>Ver programas ↗</i></div><div className="portfolio-code"><span><Code2 size={15}/> developer.ts</span><code><em>const</em> proyecto = {'{'}<br/> &nbsp;skills: [<i>"React"</i>],<br/> &nbsp;next: <i>"construir"</i><br/>{'}'};<br/><br/><em>await</em> deploy(proyecto);</code><small><span className="online-dot"/> Proyecto listo para producción</small></div></div>}
-    </div>
-    <span className="portfolio-foot">Recreación visual de la propuesta publicada</span>
-  </div>;
+  return <RealSiteCapture kind={kind} name={kind === "miel" ? "Miel y Vainilla" : "Ysacc Roncal Academy"} url={kind === "miel" ? "https://mielyvainilla.lat/" : "https://academy.ysaccroncal.dev/"} domain={kind === "miel" ? "mielyvainilla.lat" : "academy.ysaccroncal.dev"} />;
 }
 
 export function ProjectCaseVisual({ project }: { project: (typeof projectCases)[number] }) {
-  return <div className={`portfolio-art portfolio-${project.kind}`} aria-hidden="true">
-    <span className="portfolio-label">{project.label}</span>
-    <div className="portfolio-window">
-      <div className="portfolio-browser"><span>● ● ●</span><small>{project.domain}</small><ArrowUpRight size={15}/></div>
-      <div className="project-concept"><div><small>{project.label}</small><b>{project.headline}</b><span className="project-concept-cta">{project.tags[2]} ↗</span></div><div className="project-concept-cards">{project.tags.map((tag,index)=><span key={tag}><small>0{index+1}</small>{tag}<ArrowUpRight size={13}/></span>)}</div></div>
-    </div>
-    <span className="portfolio-foot">Recreación visual de la propuesta publicada</span>
-  </div>;
+  return <RealSiteCapture kind={project.kind} name={project.name} url={project.url} domain={project.domain} />;
 }
 
 export function TechRibbon(){
