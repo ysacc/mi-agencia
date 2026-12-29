@@ -16,7 +16,7 @@ import { trackPageView } from "./lib/analytics";
 import WebQuote from "./components/WebQuote";
 import LeadQuote from "./components/LeadQuote";
 import CommercialVideos from "./components/CommercialVideos";
-import { WebNav, WhatsAppLink, SitePreview } from "./components/WebUi";
+import { WebNav, WhatsAppLink } from "./components/WebUi";
 import { PremiumVisual, CaseVisual, ProjectCaseVisual, TechRibbon } from "./components/PremiumVisual";
 import { ArrowUpRight, Globe, ShoppingBag, Workflow, PenTool, Utensils, CalendarDays } from "lucide-react";
 import { projectCases, quickOffers, sectorLinks } from "./data/growth";
@@ -403,65 +403,6 @@ export default function App() {
             </div>
           </section>
         ))}
-        <section id="ejemplos" className="web-section examples-section">
-          <div className="wrap">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">IMAGINA TU NEGOCIO AQUÍ</p>
-                <h2>Una idea de lo que podemos crear.</h2>
-              </div>
-              <p>
-                Explora estas demostraciones de diseño.
-                <br />
-                La propuesta se adapta a tu marca y al plan elegido.
-              </p>
-            </div>
-            <div className="example-grid">
-              {(
-                [
-                  [
-                    "studio",
-                    "Servicios creativos",
-                    "Una presentación visual para tu trabajo.",
-                  ],
-                  [
-                    "food",
-                    "Negocio gastronómico",
-                    "Tu propuesta y una forma sencilla de contactarte.",
-                  ],
-                  [
-                    "consulting",
-                    "Servicios profesionales",
-                    "Claridad para presentar lo que ofreces.",
-                  ],
-                ] as const
-              ).map(([variant, title, text]) => (
-                <article className="example-card" key={variant}>
-                  <a
-                    className="example-preview-link"
-                    href={`/demos/${variant}.html`}
-                    aria-label={`Ver demostración de ${title}`}
-                  >
-                    <SitePreview variant={variant} />
-                  </a>
-                  <div className="example-info">
-                    <span className="tiny-label">DEMO DE DISEÑO</span>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                    <a className="text-link" href={`/demos/${variant}.html`}>
-                      Ver demostración <span aria-hidden="true">↗</span>
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <p className="examples-note">
-              Ejemplos creados para explorar estilos. No representan clientes ni
-              trabajos entregados. Las imágenes y el contenido final los
-              proporciona cada cliente.
-            </p>
-          </div>
-        </section>
         <section className="web-section benefits-section">
           <div className="wrap">
             <p className="eyebrow">MÁS CERCA DE TUS CLIENTES</p>
