@@ -1,4 +1,6 @@
 import React from "react";
+import { t } from "../../lib/i18n";
+import { localizedService } from "../campaignConfig";
 import { SERVICE_LINKS } from "../../lib/site";
 import { withUtm } from "../../lib/utm";
 import { trackViewService } from "../../lib/analytics";
@@ -13,18 +15,30 @@ import Icon from "./Icon";
  */
 const RelatedServices: React.FC = () => {
   const campaign = useCampaign();
-  const others = SERVICE_LINKS.filter((service) => service.id !== campaign.id);
+  const others = SERVICE_LINKS.filter(
+    (service) => service.id !== campaign.id,
+  ).map((s) => ({ ...s, ...localizedService(s.id) }));
 
   return (
-    <section className="cmp-section cmp-related" aria-labelledby="related-title">
+    <section
+      className="cmp-section cmp-related"
+      aria-labelledby="related-title"
+    >
       <div className="cmp-container">
         <Reveal className="cmp-heading">
           <h2 className="cmp-h2" id="related-title">
-            ¿Buscabas otra cosa?
+            {t(
+              "¿Buscabas otra cosa?",
+              "Looking for something else?",
+              "Suchen Sie etwas anderes?",
+            )}
           </h2>
           <p className="cmp-lead">
-            También desarrollamos estos servicios. Si tu proyecto mezcla varios,
-            lo vemos en la misma conversación.
+            {t(
+              "También desarrollamos estos servicios. Si tu proyecto mezcla varios, lo vemos en la misma conversación.",
+              "We offer these services as well. If your project combines several, we can discuss them together.",
+              "Wir bieten auch diese Leistungen an. Wenn Ihr Projekt mehrere verbindet, besprechen wir sie gemeinsam.",
+            )}
           </p>
         </Reveal>
 
@@ -52,7 +66,8 @@ const RelatedServices: React.FC = () => {
                 <h3 className="cmp-card-title">{service.name}</h3>
                 <p className="cmp-card-text">{service.short}</p>
                 <span className="cmp-related-go">
-                  Ver servicio <Icon name="check" size={16} />
+                  {t("Ver servicio", "View service", "Leistung ansehen")}{" "}
+                  <Icon name="check" size={16} />
                 </span>
               </a>
             </Reveal>

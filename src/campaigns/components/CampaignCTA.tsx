@@ -1,4 +1,5 @@
 import React from "react";
+import { t } from "../../lib/i18n";
 import { useCampaign } from "../lib/campaignContext";
 import { WHATSAPP_DISPLAY } from "../../lib/whatsapp";
 import WhatsAppCta from "./WhatsAppCta";
@@ -42,7 +43,12 @@ const CampaignCTA: React.FC<CampaignCTAProps> = ({
           </div>
 
           <p className="cmp-cta-note">
-            {note ?? "Cotización personalizada según lo que necesites."}{" "}
+            {note ??
+              t(
+                "Cotización personalizada según lo que necesites.",
+                "Personalized quote tailored to your needs.",
+                "Individuelles Angebot nach Ihrem Bedarf.",
+              )}{" "}
             <span className="cmp-cta-phone">WhatsApp {WHATSAPP_DISPLAY}</span>
           </p>
         </Reveal>

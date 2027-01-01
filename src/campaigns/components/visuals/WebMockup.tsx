@@ -1,4 +1,5 @@
 import React from "react";
+import { t } from "../../../lib/i18n";
 import Icon from "../Icon";
 
 /**
@@ -9,13 +10,23 @@ import Icon from "../Icon";
  * pesa muy poco y se adapta a cualquier ancho.
  */
 const WebMockup: React.FC = () => (
-  <div className="cmp-mock cmp-mock-web" role="img" aria-label="Vista de una página web de negocio en computadora y celular, con horarios, servicios y botón de WhatsApp">
+  <div
+    className="cmp-mock cmp-mock-web"
+    role="img"
+    aria-label={t(
+      "Vista de una página web de negocio en computadora y celular, con horarios, servicios y botón de WhatsApp",
+      "Business website preview on desktop and mobile with opening hours, services and WhatsApp button",
+      "Vorschau einer Unternehmenswebsite auf Desktop und Smartphone mit Öffnungszeiten, Leistungen und WhatsApp-Schaltfläche",
+    )}
+  >
     <div className="cmp-window">
       <div className="cmp-window-bar">
         <span className="cmp-dot" />
         <span className="cmp-dot" />
         <span className="cmp-dot" />
-        <span className="cmp-window-url">tunegocio.com</span>
+        <span className="cmp-window-url">
+          {t("tunegocio.com", "yourbusiness.com", "ihrunternehmen.de")}
+        </span>
       </div>
 
       <div className="cmp-window-body">
@@ -40,17 +51,23 @@ const WebMockup: React.FC = () => (
         <div className="cmp-mock-info">
           <div className="cmp-mock-info-card">
             <Icon name="clock" size={18} />
-            <span className="cmp-mock-label">Horarios</span>
+            <span className="cmp-mock-label">
+              {t("Horarios", "Hours", "Öffnungszeiten")}
+            </span>
             <span className="cmp-line cmp-line-xs" />
           </div>
           <div className="cmp-mock-info-card">
             <Icon name="map" size={18} />
-            <span className="cmp-mock-label">Ubicación</span>
+            <span className="cmp-mock-label">
+              {t("Ubicación", "Location", "Standort")}
+            </span>
             <span className="cmp-line cmp-line-xs" />
           </div>
           <div className="cmp-mock-info-card">
             <Icon name="form" size={18} />
-            <span className="cmp-mock-label">Servicios</span>
+            <span className="cmp-mock-label">
+              {t("Servicios", "Services", "Leistungen")}
+            </span>
             <span className="cmp-line cmp-line-xs" />
           </div>
         </div>
@@ -65,7 +82,7 @@ const WebMockup: React.FC = () => (
         <div className="cmp-phone-card" />
         <div className="cmp-phone-wa">
           <Icon name="chat" size={16} />
-          <span>Escríbenos</span>
+          <span>{t("Escríbenos", "Message us", "Kontakt")}</span>
         </div>
       </div>
     </div>

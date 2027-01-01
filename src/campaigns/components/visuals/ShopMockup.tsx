@@ -1,4 +1,5 @@
 import React from "react";
+import { t } from "../../../lib/i18n";
 import Icon from "../Icon";
 
 /**
@@ -9,22 +10,38 @@ const ShopMockup: React.FC = () => (
   <div
     className="cmp-mock cmp-mock-shop"
     role="img"
-    aria-label="Vista de una tienda online con catálogo por categorías, carrito de compras y confirmación de pedido"
+    aria-label={t(
+      "Vista de una tienda online con catálogo por categorías, carrito de compras y confirmación de pedido",
+      "Preview of an online store with categorized catalog, shopping cart and order confirmation",
+      "Vorschau eines Onlineshops mit kategorisiertem Katalog, Warenkorb und Bestellbestätigung",
+    )}
   >
     <div className="cmp-window">
       <div className="cmp-window-bar">
         <span className="cmp-dot" />
         <span className="cmp-dot" />
         <span className="cmp-dot" />
-        <span className="cmp-window-url">tutienda.com/catalogo</span>
+        <span className="cmp-window-url">
+          {t(
+            "tutienda.com/catalogo",
+            "yourstore.com/catalog",
+            "ihrshop.de/katalog",
+          )}
+        </span>
       </div>
 
       <div className="cmp-window-body">
         <div className="cmp-shop-cats">
-          <span className="cmp-chip is-active">Todos</span>
-          <span className="cmp-chip">Novedades</span>
-          <span className="cmp-chip">Más pedidos</span>
-          <span className="cmp-chip">Ofertas</span>
+          <span className="cmp-chip is-active">
+            {t("Todos", "All", "Alle")}
+          </span>
+          <span className="cmp-chip">
+            {t("Novedades", "New arrivals", "Neuheiten")}
+          </span>
+          <span className="cmp-chip">
+            {t("Más pedidos", "Best sellers", "Bestseller")}
+          </span>
+          <span className="cmp-chip">{t("Ofertas", "Offers", "Angebote")}</span>
           <span className="cmp-cart">
             <Icon name="cart" size={18} />
             <em className="cmp-cart-badge">3</em>
@@ -49,7 +66,7 @@ const ShopMockup: React.FC = () => (
     <div className="cmp-order-card">
       <div className="cmp-order-head">
         <Icon name="box" size={18} />
-        <span>Nuevo pedido</span>
+        <span>{t("Nuevo pedido", "New order", "Neue Bestellung")}</span>
       </div>
       <ul className="cmp-order-lines">
         <li>
@@ -63,7 +80,13 @@ const ShopMockup: React.FC = () => (
       </ul>
       <div className="cmp-order-foot">
         <Icon name="check" size={16} />
-        <span>Confirmado y registrado</span>
+        <span>
+          {t(
+            "Confirmado y registrado",
+            "Confirmed and recorded",
+            "Bestätigt und erfasst",
+          )}
+        </span>
       </div>
     </div>
   </div>

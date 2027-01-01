@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { t } from "../lib/i18n";
 import { ArrowUpRight, Film, Play } from "lucide-react";
 import { parseVideoCatalog, VIDEO_LANGUAGES } from "../data/videoCatalog";
 import type { CommercialVideo } from "../data/videoCatalog";
@@ -13,27 +14,27 @@ function VideoCard({ video }: { video: CommercialVideo }) {
         {failed ? (
           <div className="commercial-video-fallback" role="status">
             <Film aria-hidden="true" />
-            <p>No se pudo reproducir este video.</p>
-            <a href={video.videoUrl} target="_blank" rel="noopener noreferrer">Abrir video <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <p>{t("No se pudo reproducir este video.", "This video could not be played.", "Dieses Video konnte nicht abgespielt werden.")}</p>
+            <a href={video.videoUrl} target="_blank" rel="noopener noreferrer">{t("Abrir video ", "Open video ", "Video öffnen ")}<ArrowUpRight size={15} aria-hidden="true" /></a>
           </div>
         ) : playing ? (
           <video controls playsInline autoPlay preload="none" poster={video.posterUrl}
-            aria-label={video.title} onError={() => setFailed(true)}>
+            aria-label={video.title} lang={video.language} onError={() => setFailed(true)}>
             <source src={video.videoUrl} />
             {video.captionsUrl && <track kind="captions" src={video.captionsUrl} srcLang={video.language} label={VIDEO_LANGUAGES[video.language]} />}
-            Tu navegador no admite la reproducción de video.
+            {t("Tu navegador no admite la reproducción de video.", "Your browser does not support video playback.", "Ihr Browser unterstützt keine Videowiedergabe.")}
           </video>
         ) : (
-          <button className="commercial-video-play" type="button" onClick={() => setPlaying(true)} aria-label={`Reproducir: ${video.title}`}>
+          <button className="commercial-video-play" type="button" onClick={() => setPlaying(true)} aria-label={t(`Reproducir: ${video.title}`, `Play: ${video.title}`, `Abspielen: ${video.title}`)}>
             {video.posterUrl && <img src={video.posterUrl} width="640" height="360" alt="" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.hidden = true; }} />}
             <span className="commercial-video-play-icon"><Play fill="currentColor" aria-hidden="true" /></span>
           </button>
         )}
       </div>
       <div className="commercial-video-copy">
-        <span className="tiny-label">{VIDEO_LANGUAGES[video.language]}</span>
-        <h3>{video.title}</h3>
-        <p>{video.description}</p>
+        <span className="tiny-label" lang={video.language}>{VIDEO_LANGUAGES[video.language]}</span>
+        <h3 lang={video.language}>{video.title}</h3>
+        <p lang={video.language}>{video.description}</p>
       </div>
     </article>
   );
@@ -57,11 +58,11 @@ export default function CommercialVideos() {
     <section id="videos" className="web-section commercial-video-section" aria-labelledby="commercial-videos-title">
       <div className="wrap">
         <div className="section-heading">
-          <div><p className="eyebrow">BR DIGITAL SYSTEM · EN VIDEO</p><h2 id="commercial-videos-title">Conoce lo que podemos hacer por tu negocio.</h2></div>
-          <p>Descubre nuestras soluciones y cómo trabajamos, en videos breves.</p>
+          <div><p className="eyebrow">{t("BR DIGITAL SYSTEM · EN VIDEO", "BR DIGITAL SYSTEM · ON VIDEO", "BR DIGITAL SYSTEM · IM VIDEO")}</p><h2 id="commercial-videos-title">{t("Conoce lo que podemos hacer por tu negocio.", "Discover what we can do for your business.", "Entdecken Sie, was wir für Ihr Unternehmen tun können.")}</h2></div>
+          <p>{t("Descubre nuestras soluciones y cómo trabajamos, en videos breves.", "Explore our solutions and how we work in short videos.", "Entdecken Sie unsere Lösungen und Arbeitsweise in kurzen Videos.")}</p>
         </div>
         <div className="commercial-video-grid">{videos.map((video) => <VideoCard key={video.id + video.publishedAt} video={video} />)}</div>
-        <a className="button primary" href="#cotizar-proyecto">Conversemos sobre tu proyecto <ArrowUpRight size={17} aria-hidden="true" /></a>
+        <a className="button primary" href="#cotizar-proyecto">{t("Conversemos sobre tu proyecto ", "Let’s discuss your project ", "Sprechen wir über Ihr Projekt ")}<ArrowUpRight size={17} aria-hidden="true" /></a>
       </div>
     </section>
   );

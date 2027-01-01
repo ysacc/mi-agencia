@@ -1,4 +1,6 @@
 import React from "react";
+import { localePath, t } from "../../lib/i18n";
+import { localizedService } from "../campaignConfig";
 import {
   BRAND,
   SITE_DOMAIN,
@@ -20,7 +22,9 @@ import { useCampaign } from "../lib/campaignContext";
 const CampaignFooter: React.FC = () => {
   const campaign = useCampaign();
   const year = new Date().getFullYear();
-  const otherServices = SERVICE_LINKS.filter((s) => s.id !== campaign.id);
+  const otherServices = SERVICE_LINKS.filter((s) => s.id !== campaign.id).map(
+    (s) => ({ ...s, ...localizedService(s.id) }),
+  );
 
   return (
     <footer className="cmp-footer">
@@ -37,12 +41,27 @@ const CampaignFooter: React.FC = () => {
           />
           <div>
             <p className="cmp-footer-name">{BRAND}</p>
-            <p className="cmp-footer-tag">{SLOGAN}</p>
+            <p className="cmp-footer-tag">
+              {t(
+                SLOGAN,
+                "Technology for your growth",
+                "Technologie für Ihr Wachstum",
+              )}
+            </p>
           </div>
         </div>
 
-        <nav className="cmp-footer-nav" aria-label="Otros servicios">
-          <p className="cmp-footer-heading">Otros servicios</p>
+        <nav
+          className="cmp-footer-nav"
+          aria-label={t(
+            "Otros servicios",
+            "Other services",
+            "Weitere Leistungen",
+          )}
+        >
+          <p className="cmp-footer-heading">
+            {t("Otros servicios", "Other services", "Weitere Leistungen")}
+          </p>
           <ul>
             {otherServices.map((service) => (
               <li key={service.id}>
@@ -50,18 +69,22 @@ const CampaignFooter: React.FC = () => {
               </li>
             ))}
             <li>
-              <a href={withUtm("/")}>Sitio principal</a>
+              <a href={withUtm(localePath("/"))}>
+                {t("Sitio principal", "Main website", "Hauptwebsite")}
+              </a>
             </li>
           </ul>
         </nav>
 
         <div className="cmp-footer-contact">
-          <p className="cmp-footer-heading">Contacto</p>
+          <p className="cmp-footer-heading">
+            {t("Contacto", "Contact", "Kontakt")}
+          </p>
           <p className="cmp-footer-phone">WhatsApp {WHATSAPP_DISPLAY}</p>
           <a className="cmp-footer-domain" href={`mailto:${CONTACT_EMAIL}`}>
             {CONTACT_EMAIL}
           </a>
-          <a className="cmp-footer-domain" href={SITE_URL}>
+          <a className="cmp-footer-domain" href={SITE_URL + localePath("/")}>
             {SITE_DOMAIN}
           </a>
 
@@ -92,7 +115,12 @@ const CampaignFooter: React.FC = () => {
       </div>
 
       <div className="cmp-container cmp-footer-legal">
-        © {year} {BRAND}. Todos los derechos reservados.
+        © {year} {BRAND}.{" "}
+        {t(
+          "Todos los derechos reservados.",
+          "All rights reserved.",
+          "Alle Rechte vorbehalten.",
+        )}
       </div>
     </footer>
   );
