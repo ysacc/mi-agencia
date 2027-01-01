@@ -7,7 +7,7 @@ const script=readFileSync("public/analytics-opt-in.js","utf8");
 const origin="https://brdigitalsystem.online";
 const qaId="G-TESTONLY";
 function init({lang="es-PE",url=origin+"/",qa=true,id=qaId,referrer=""}={}){
-  const dom=new JSDOM('<html lang="'+lang+'"><head><title>BR</title></head><body><script>window.dataLayer=[{event:"pre_consent"}]; window.sessionStorage.setItem("brds_entry", JSON.stringify({landing:"/private-customer",referrer:"private.example.com"})); window.sessionStorage.setItem("brds_utm",JSON.stringify({utm_source:"facebook",utm_campaign:"secret-identifier"}));</script><script data-ga-id="'+id+'" '+(qa?'data-ga-qa="1"':'')+'>'+script+'</script></body></html>',{url,referrer,runScripts:"dangerously"});
+  const dom=new JSDOM('<html lang="'+lang+'"><head><title>BR</title></head><body><script>window.dataLayer=[{event:"pre_consent"}]; window.sessionStorage.setItem("brds_entry", JSON.stringify({landing:"/private-customer",referrer:"private.example.com"})); window.sessionStorage.setItem("brds_utm",JSON.stringify({utm_source:"facebook",utm_campaign:"secret-identifier"}));</script><script data-ga-id="'+id+'" '+(qa?'data-ga-qa="1"':'')+'>'+script+'</script></body></html>',{url,...(referrer?{referrer}:{}),runScripts:"dangerously"});
   return {dom,w:dom.window,d:dom.window.document,buttons:dom.window.document.querySelectorAll("aside button")};
 }
 test("GA4 build requires explicit privacy verification and a valid ID",()=>{
