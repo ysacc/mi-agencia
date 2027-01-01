@@ -12,7 +12,7 @@ import {
   WHATSAPP_DISPLAY,
 } from "./lib/site";
 import { captureUtm } from "./lib/utm";
-import { trackPageView } from "./lib/analytics";
+import { trackPageView, trackPrimaryCta } from "./lib/analytics";
 import WebQuote from "./components/WebQuote";
 import LeadQuote from "./components/LeadQuote";
 import CommercialVideos from "./components/CommercialVideos";
@@ -99,9 +99,10 @@ export default function App() {
                 <span>Pago único por desarrollo</span>
               </p>
               <div className="hero-actions">
-                <a className="button primary" href="#cotizar-proyecto">
+                <a className="button primary" href="#cotizar-proyecto" onClick={() => trackPrimaryCta({page:"/", location:"hero", label:"Solicitar cotización"})}>
                   Solicitar cotización <span aria-hidden="true">↗</span>
                 </a>
+                <WhatsAppLink className="text-link" location="hero" message="Hola BR Digital System, quisiera información y una cotización para mi negocio.">Hablar por WhatsApp ↗</WhatsAppLink>
                 <a className="text-link" href="#casos">
                   Ver proyectos reales <span aria-hidden="true">→</span>
                 </a>

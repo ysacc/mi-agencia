@@ -3,6 +3,14 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/en",
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/de",
+      "destination": "/de/index.html"
+    },
+    {
       "source": "/web-para-negocios",
       "destination": "/web-para-negocios/index.html"
     },
@@ -57,6 +65,118 @@
     {
       "source": "/web-para-inmobiliarias",
       "destination": "/web-para-inmobiliarias/index.html"
+    },
+    {
+      "source": "/en/business-websites",
+      "destination": "/en/business-websites/index.html"
+    },
+    {
+      "source": "/de/unternehmenswebseiten",
+      "destination": "/de/unternehmenswebseiten/index.html"
+    },
+    {
+      "source": "/en/online-stores",
+      "destination": "/en/online-stores/index.html"
+    },
+    {
+      "source": "/de/online-shops",
+      "destination": "/de/online-shops/index.html"
+    },
+    {
+      "source": "/en/custom-software",
+      "destination": "/en/custom-software/index.html"
+    },
+    {
+      "source": "/de/individuelle-software",
+      "destination": "/de/individuelle-software/index.html"
+    },
+    {
+      "source": "/en/figma-to-react",
+      "destination": "/en/figma-to-react/index.html"
+    },
+    {
+      "source": "/de/figma-zu-react",
+      "destination": "/de/figma-zu-react/index.html"
+    },
+    {
+      "source": "/en/restaurant-qr-menu",
+      "destination": "/en/restaurant-qr-menu/index.html"
+    },
+    {
+      "source": "/de/restaurant-qr-speisekarte",
+      "destination": "/de/restaurant-qr-speisekarte/index.html"
+    },
+    {
+      "source": "/en/service-booking-websites",
+      "destination": "/en/service-booking-websites/index.html"
+    },
+    {
+      "source": "/de/webseiten-dienstleistungen-termine",
+      "destination": "/de/webseiten-dienstleistungen-termine/index.html"
+    },
+    {
+      "source": "/en/projects/miel-y-vainilla",
+      "destination": "/en/projects/miel-y-vainilla/index.html"
+    },
+    {
+      "source": "/de/projekte/miel-y-vainilla",
+      "destination": "/de/projekte/miel-y-vainilla/index.html"
+    },
+    {
+      "source": "/en/projects/academy",
+      "destination": "/en/projects/academy/index.html"
+    },
+    {
+      "source": "/de/projekte/academy",
+      "destination": "/de/projekte/academy/index.html"
+    },
+    {
+      "source": "/en/projects/limpiago",
+      "destination": "/en/projects/limpiago/index.html"
+    },
+    {
+      "source": "/de/projekte/limpiago",
+      "destination": "/de/projekte/limpiago/index.html"
+    },
+    {
+      "source": "/en/projects/rusbe-nails",
+      "destination": "/en/projects/rusbe-nails/index.html"
+    },
+    {
+      "source": "/de/projekte/rusbe-nails",
+      "destination": "/de/projekte/rusbe-nails/index.html"
+    },
+    {
+      "source": "/en/projects/nexodistrito",
+      "destination": "/en/projects/nexodistrito/index.html"
+    },
+    {
+      "source": "/de/projekte/nexodistrito",
+      "destination": "/de/projekte/nexodistrito/index.html"
+    },
+    {
+      "source": "/en/bakery-websites",
+      "destination": "/en/bakery-websites/index.html"
+    },
+    {
+      "source": "/de/konditorei-webseiten",
+      "destination": "/de/konditorei-webseiten/index.html"
+    },
+    {
+      "source": "/en/beauty-salon-websites",
+      "destination": "/en/beauty-salon-websites/index.html"
+    },
+    {
+      "source": "/de/kosmetikstudio-webseiten",
+      "destination": "/de/kosmetikstudio-webseiten/index.html"
+    },
+    {
+      "source": "/en/real-estate-websites",
+      "destination": "/en/real-estate-websites/index.html"
+    },
+    {
+      "source": "/de/immobilien-webseiten",
+      "destination": "/de/immobilien-webseiten/index.html"
     }
   ],
   "headers": [

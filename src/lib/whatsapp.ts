@@ -8,7 +8,7 @@
  * - Se conservan los UTM disponibles y se identifica el origen del lead.
  */
 
-import { formatUtmRef, getUtm } from "./utm";
+import { formatEntryRef } from "./utm";
 import { WHATSAPP_NUMBER } from "./site";
 
 export { WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from "./site";
@@ -43,7 +43,7 @@ export interface WhatsAppMessageOptions {
 export function buildWhatsAppMessage({
   message,
 }: WhatsAppMessageOptions): string {
-  const ref = formatUtmRef(getUtm());
+  const ref = formatEntryRef();
   return ref ? `${message}\n\nRef. ${ref}` : message;
 }
 

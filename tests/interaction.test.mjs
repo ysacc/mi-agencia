@@ -105,6 +105,8 @@ test("estudio interactivo: cambia la solución y conserva un único estado activ
 });
 test("menú móvil: estado expandido, Escape y cierre al navegar", async () => {
   const toggle = document.querySelector(".menu-toggle");
+  const originalMatchMedia = window.matchMedia;
+  window.matchMedia = query => ({ ...originalMatchMedia(query), matches: query === "(max-width:1100px)" });
   await click(toggle);
   assert.equal(toggle.getAttribute("aria-expanded"), "true");
   await act(() =>
@@ -115,7 +117,8 @@ test("menú móvil: estado expandido, Escape y cierre al navegar", async () => {
       ),
   );
   assert.equal(toggle.getAttribute("aria-expanded"), "false");
-  assert.equal(document.activeElement, toggle);
+  assert.ok(document.activeElement === toggle, "Escape returns focus to mobile menu");
+  window.matchMedia = originalMatchMedia;
   await click(toggle);
   await click(document.querySelector('#main-nav a[href="#planes"]'));
   assert.equal(toggle.getAttribute("aria-expanded"), "false");
@@ -144,8 +147,9 @@ test("el resumen sale por WhatsApp sin guardar el negocio ni enviarlo a analíti
       ),
   );
   assert.equal(window.localStorage.length, 0);
-  assert.equal(window.sessionStorage.length, 0);
-  assert.ok(window.dataLayer.some((event) => event.event === "submit_form"));
+  assert.deepEqual(Object.keys(window.sessionStorage), ["brds_entry"]);
+  assert.ok(!JSON.stringify(window.sessionStorage).includes("Negocio privado de prueba"));
+  assert.ok(window.dataLayer.some((event) => event.event === "quote_prepared"));
   assert.ok(
     !JSON.stringify(window.dataLayer).includes("Negocio privado de prueba"),
   );
@@ -163,7 +167,7 @@ test("contacto personalizado: valida el proyecto y no envía su texto a analíti
   assert.equal(button.disabled, false);
   await select(document.getElementById("lead-service"), "Implementación Figma / React");
   await act(() => form.dispatchEvent(new window.Event("submit", { bubbles: true, cancelable: true })));
-  assert.ok(window.dataLayer.some(event => event.event === "submit_form" && event.cta_location === "contacto_proyecto" && event.service === "Implementación Figma / React"));
+  assert.ok(window.dataLayer.some(event => event.event === "quote_prepared" && event.cta_location === "contacto_proyecto" && event.service === "Implementación Figma / React"));
   assert.ok(!JSON.stringify(window.dataLayer).includes("Texto privado de ejemplo"));
 });
 test("accesibilidad automática de estructura y controles (sin contraste ni geometría)", async () => {

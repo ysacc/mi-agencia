@@ -79,8 +79,8 @@ test("nombre del negocio limitado a 80 caracteres", () => {
   ).split("\n")[1];
   assert.equal(businessLine.length, "Negocio: ".length + 80);
 });
-test("SEO: quince páginas con contenido visible, canonical único y sitemap", () => {
-  const paths = ["", "web-para-negocios", "tienda-online", "sistemas-a-medida", "desarrollo-figma-react", "carta-digital-restaurantes", "web-para-servicios-y-reservas", "casos/miel-y-vainilla", "casos/academy", "casos/hogar-en-calma", "casos/rusbe-nails", "casos/nexodistrito", "web-para-pastelerias", "web-para-salones-de-belleza", "web-para-inmobiliarias"];
+test("SEO: diecisiete páginas con contenido visible, canonical único y sitemap", () => {
+  const paths = ["", "web-para-negocios", "tienda-online", "sistemas-a-medida", "desarrollo-figma-react", "carta-digital-restaurantes", "web-para-servicios-y-reservas", "casos/miel-y-vainilla", "casos/academy", "casos/hogar-en-calma", "casos/rusbe-nails", "casos/nexodistrito", "web-para-pastelerias", "web-para-salones-de-belleza", "web-para-inmobiliarias", "en", "de"];
   const sitemap = readFileSync("dist/sitemap.xml", "utf8");
   const titles = new Set();
   for (const route of paths) {
@@ -103,15 +103,15 @@ test("SEO: quince páginas con contenido visible, canonical único y sitemap", (
   const service = graph["@graph"].find(node => node["@type"] === "Service");
   assert.deepEqual(service.hasOfferCatalog.itemListElement.map(offer => [offer.price, offer.priceCurrency]), [[149,"PEN"],[299,"PEN"],[599,"PEN"]]);
   assert.ok(graph["@graph"].some(node => node["@type"] === "FAQPage"));
-  assert.equal((sitemap.match(/<loc>/g) || []).length, paths.length);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, paths.length+28);
 });
 test("demos: páginas reales, navegación interna y aviso de ficción", () => {
   for (const name of ["studio", "food", "consulting"]) {
     const html = readFileSync(`dist/demos/${name}.html`, "utf8");
-    assert.ok(html.includes("marca ficticia"));
-    assert.ok(html.includes("noindex, follow"));
+    assert.ok(html.toLowerCase().includes("marca ficticia"));
+    assert.ok(/noindex,\s*follow/.test(html));
     assert.ok(!/__\w+__/.test(html));
-    assert.ok(html.includes("/#cotizador"));
+    assert.ok(html.includes("/#cotizar-proyecto"));
     for (const [, id] of html.matchAll(/href="#([^"]+)"/g))
       assert.ok(html.includes(`id="${id}"`), id);
   }
@@ -145,5 +145,5 @@ test("nuevas soluciones y casos: enlaces navegables, ejemplos y CTAs por ruta", 
       assert.ok(existsSync(`dist${href}`) || existsSync(`dist${href}/index.html`), href);
     }
   }
-  for (const link of ["https://hogarencalma.vercel.app/", "https://rusbe-nails.vercel.app/", "https://nexodistrito.lat/"]) assert.ok(home.includes(`href="${link}"`));
+  for (const link of ["https://limpiago.lat/", "https://rusbe-nails.vercel.app/", "https://nexodistrito.lat/"]) assert.ok(home.includes(`href="${link}"`));
 });
