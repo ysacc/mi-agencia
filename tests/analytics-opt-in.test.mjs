@@ -41,6 +41,7 @@ for(const [lang,path] of [["es-PE","/"],["en","/en"],["de","/de"]]){
   assert.equal(config.page_location,origin+path);
   assert.equal(config.landing_page,path);
   assert.equal(config.utm_campaign,"enero");
+  assert.equal(config.campaign_name,"enero");assert.equal(config.campaign_source,"facebook");assert.equal(config.campaign_medium,"group");assert.equal(config.campaign_content,"emprendedores_lima");assert.equal(config.cookie_expires,2592000);assert.equal(config.cookie_update,false);
   assert.equal(config.page_referrer,"");
   assert.equal(config.send_page_view,false);
   assert.equal(config.allow_google_signals,false);
