@@ -19,14 +19,14 @@
   // Unknown keys (including email, gclid, click IDs and QA/debug flags), raw
   // values, duplicate keys or unknown fragments suppress the tag completely.
   const safeAnchors=new Set(["","inicio","ofertas","casos","servicios","soluciones","sectores","planes","marketing","combos","cotizador","ejemplos","cotizar-proyecto","preguntas","contacto","contenido"]);
-  const unsafeUrl=[...query].some(([k,v])=>!campaignTokens[k]?.has(v)||query.getAll(k).length!==1)||!safeAnchors.has(location.hash.slice(1));
+  const unsafeUrl=[...query].some(([k,v])=>!Object.hasOwn(campaignTokens,k)||!campaignTokens[k].has(v)||query.getAll(k).length!==1)||!safeAnchors.has(location.hash.slice(1));
   const referralHosts={
     "google.com":"www.google.com","www.google.com":"www.google.com","www.google.com.pe":"www.google.com","google.com.pe":"www.google.com",
     "bing.com":"www.bing.com","www.bing.com":"www.bing.com","facebook.com":"www.facebook.com","www.facebook.com":"www.facebook.com","m.facebook.com":"www.facebook.com","l.facebook.com":"www.facebook.com","lm.facebook.com":"www.facebook.com",
     "instagram.com":"www.instagram.com","www.instagram.com":"www.instagram.com","l.instagram.com":"www.instagram.com","linkedin.com":"www.linkedin.com","www.linkedin.com":"www.linkedin.com","tiktok.com":"www.tiktok.com","www.tiktok.com":"www.tiktok.com","wa.me":"wa.me","web.whatsapp.com":"wa.me","fiverr.com":"www.fiverr.com","www.fiverr.com":"www.fiverr.com"
   };
   const safeReferrer=host=>Object.hasOwn(referralHosts,host)?("https://"+referralHosts[host]+"/"):"";
-  const sensitiveReferrer=(()=>{try{const u=new URL(document.referrer);return !!(u.search||u.hash || (u.origin!==production && u.pathname!=="/"));}catch{return false;}})();
+  const sensitiveReferrer=(()=>{try{const u=new URL(document.referrer);return !!(u.search||u.hash || (u.origin===production ? !routes.has(u.pathname) : u.pathname!=="/"));}catch{return false;}})();
   // Only collect on a URL and referrer with no unapproved arbitrary values.
   const blocked=unsafeUrl||sensitiveReferrer;
   const key=consentKey;
