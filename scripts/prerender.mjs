@@ -65,11 +65,14 @@ for(const p of details.filter(d=>!mainSet.has(d.es))){await mkdir("dist"+p.path,
 // GA4 enhanced measurement must be disabled in the web data stream before enabling.
 // Fail closed even when the measurement ID was already present in a hosting environment.
 const gaId=process.env.BR_GA4_PRIVACY_VERIFIED === "1" ? (process.env.BR_GA4_MEASUREMENT_ID || "") : "";
+const gaQa=process.env.BR_GA4_QA === "1";
+if (gaQa && gaId!=="G-TESTONLY") throw Error("QA must use dummy ID only");
+if (!gaQa && gaId==="G-TESTONLY") throw Error("Dummy GA4 ID requires QA mode");
 if(/^G-[A-Z0-9]{5,20}$/.test(gaId)){
   for(const route of [...mainRoutes.map(([r])=>r),...seoPages.map(p=>p.path),...localizedRoutes,...details.map(p=>p.path)]){
     const f="dist"+(route==="/"?"":route)+"/index.html";
     const html=await readFile(f,"utf8");
-    await writeFile(f,html.replace("</body>",'<script src="/analytics-opt-in.js" data-ga-id="'+gaId+'" defer></script></body>'));
+    await writeFile(f,html.replace("</body>",'<script src="/analytics-opt-in.js" data-ga-id="'+gaId+'"'+(gaQa?' data-ga-qa="1"':'')+' defer></script></body>'));
   }
 }
 const routes=[...mainRoutes.map(([route])=>route),...seoPages.map(p=>p.path),...localizedRoutes,...details.map(p=>p.path)];
