@@ -14,7 +14,7 @@
  *   estándar de GTM: al pegar el contenedor, el histórico se procesa.
  */
 
-import { getUtm } from "./utm";
+import { getUtm, getEntry } from "./utm";
 
 type Primitive = string | number | boolean | undefined;
 export type EventParams = Record<string, Primitive>;
@@ -51,8 +51,12 @@ export interface EventContext {
 
 function withContext(ctx: EventContext, extra: EventParams = {}): EventParams {
   const utm = getUtm();
+  const entry = getEntry();
   return {
     page: ctx.page,
+    landing_page: entry?.landing,
+    acquisition_host: entry?.referrer,
+    page_language: isBrowser() ? document.documentElement.lang : undefined,
     campaign: ctx.campaign,
     campaign_id: ctx.campaignId,
     service: ctx.service,
@@ -108,7 +112,7 @@ export function trackPageView(ctx: EventContext & { title?: string }): void {
     "page_view",
     withContext(ctx, {
       page_title: ctx.title,
-      page_location: isBrowser() ? window.location.href : undefined,
+      page_location: isBrowser() ? window.location.origin + window.location.pathname : undefined,
     })
   );
 }
@@ -146,9 +150,9 @@ export function trackLeadStart(ctx: EventContext): void {
   trackEvent("lead_start", withContext(ctx));
 }
 
-/** Envío válido del formulario. */
+/** Cotización preparada; no confirma recepción del mensaje. */
 export function trackFormSubmit(ctx: EventContext): void {
-  trackEvent("submit_form", withContext(ctx));
+  trackEvent("quote_prepared", withContext(ctx));
 }
 
 /** Envío rechazado por validación. */

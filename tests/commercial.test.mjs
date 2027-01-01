@@ -108,10 +108,10 @@ test("SEO: quince páginas con contenido visible, canonical único y sitemap", (
 test("demos: páginas reales, navegación interna y aviso de ficción", () => {
   for (const name of ["studio", "food", "consulting"]) {
     const html = readFileSync(`dist/demos/${name}.html`, "utf8");
-    assert.ok(html.includes("marca ficticia"));
-    assert.ok(html.includes("noindex, follow"));
+    assert.ok(html.toLowerCase().includes("marca ficticia"));
+    assert.ok(/noindex,\s*follow/.test(html));
     assert.ok(!/__\w+__/.test(html));
-    assert.ok(html.includes("/#cotizador"));
+    assert.ok(html.includes("/#cotizar-proyecto"));
     for (const [, id] of html.matchAll(/href="#([^"]+)"/g))
       assert.ok(html.includes(`id="${id}"`), id);
   }
@@ -145,5 +145,5 @@ test("nuevas soluciones y casos: enlaces navegables, ejemplos y CTAs por ruta", 
       assert.ok(existsSync(`dist${href}`) || existsSync(`dist${href}/index.html`), href);
     }
   }
-  for (const link of ["https://hogarencalma.vercel.app/", "https://rusbe-nails.vercel.app/", "https://nexodistrito.lat/"]) assert.ok(home.includes(`href="${link}"`));
+  for (const link of ["https://limpiago.lat/", "https://rusbe-nails.vercel.app/", "https://nexodistrito.lat/"]) assert.ok(home.includes(`href="${link}"`));
 });

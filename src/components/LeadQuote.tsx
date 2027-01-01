@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { CONTACT_EMAIL, WHATSAPP_DISPLAY } from "../lib/site";
 import { buildWhatsAppUrl } from "../lib/whatsapp";
-import { trackFormSubmit, trackWhatsAppClick } from "../lib/analytics";
+import { trackFormSubmit, trackWhatsAppClick, trackLeadStart } from "../lib/analytics";
 
 const SERVICES = ["Página web o landing", "Tienda online y catálogo", "Implementación Figma / React", "Sistema a medida / automatización", "Mejoras y SEO", "Otro proyecto"];
 
@@ -16,6 +16,7 @@ function leadMessage(service: string, project: string, deadline: string) {
 }
 
 export default function LeadQuote() {
+  const [started, setStarted] = useState(false);
   const [service, setService] = useState(SERVICES[0]);
   const [project, setProject] = useState("");
   const [deadline, setDeadline] = useState("");
@@ -35,7 +36,7 @@ export default function LeadQuote() {
         <p>¿Ya tienes un diseño, una tienda o un sistema que necesita mejoras? Podemos cotizar un primer entregable o un proyecto completo.</p>
         <p><strong>Contacto comercial:</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><br />WhatsApp: {WHATSAPP_DISPLAY}</p>
       </div>
-      <form className="lead-card" onSubmit={submit}>
+      <form className="lead-card" onSubmit={submit} onFocus={() => {if (!started) {setStarted(true); trackLeadStart({page:window.location.pathname, location:"contacto_proyecto"});}}}>
         <label htmlFor="lead-service">¿Qué buscas?</label>
         <select id="lead-service" value={service} onChange={event => setService(event.target.value)}>
           {SERVICES.map((item) => <option key={item}>{item}</option>)}

@@ -17,6 +17,32 @@ export type UtmKey = (typeof UTM_KEYS)[number];
 export type UtmParams = Partial<Record<UtmKey, string>>;
 
 const STORAGE_KEY = "brds_utm";
+const ENTRY_KEY = "brds_entry";
+const token = (value: string | null) => value && /^[a-zA-Z0-9._~-]{1,80}$/.test(value) ? value : undefined;
+export type Entry = { landing: string; referrer?: string };
+export function getEntry(): Entry | undefined {
+  if (!isBrowser()) return;
+  try {
+    const cached = JSON.parse(window.sessionStorage.getItem(ENTRY_KEY) || "null") as Entry | null;
+    if (cached && /^\/[a-zA-Z0-9/_-]{0,150}$/.test(cached.landing) &&
+        (!cached.referrer || /^[a-zA-Z0-9.-]{1,100}$/.test(cached.referrer))) return cached;
+  } catch { /* storage restricted */ }
+  const landing = /^\/[a-zA-Z0-9/_-]{0,150}$/.test(window.location.pathname) ? window.location.pathname : "/";
+  let referrer: string | undefined;
+  try {
+    const source = new URL(document.referrer);
+    if (source.origin !== window.location.origin && /^https?:$/.test(source.protocol) &&
+        /^[a-zA-Z0-9.-]{1,100}$/.test(source.hostname)) referrer = source.hostname;
+  } catch { /* direct visit */ }
+  const entry = { landing, referrer };
+  try { window.sessionStorage.setItem(ENTRY_KEY, JSON.stringify(entry)); } catch { /* storage restricted */ }
+  return entry;
+}
+export function formatEntryRef(): string {
+  const entry = getEntry();
+  return [formatUtmRef(), entry?.referrer, entry?.landing].filter(Boolean).join(" | ");
+}
+
 
 const isBrowser = () => typeof window !== "undefined";
 
@@ -27,8 +53,8 @@ export function readUtmFromSearch(search?: string): UtmParams {
   try {
     const params = new URLSearchParams(search ?? window.location.search);
     for (const key of UTM_KEYS) {
-      const value = params.get(key);
-      if (value) out[key] = value.slice(0, 120);
+      const value = token(params.get(key));
+      if (value) out[key] = value;
     }
   } catch {
     // querystring inválido: se ignora
@@ -45,7 +71,7 @@ function readStoredUtm(): UtmParams {
     const out: UtmParams = {};
     for (const key of UTM_KEYS) {
       const value = parsed?.[key];
-      if (typeof value === "string" && value) out[key] = value;
+      if (typeof value === "string" && token(value)) out[key] = value;
     }
     return out;
   } catch {
@@ -58,7 +84,9 @@ function readStoredUtm(): UtmParams {
  * Los de la URL actual tienen prioridad (click más reciente del anuncio).
  */
 export function captureUtm(): UtmParams {
-  const merged: UtmParams = { ...readStoredUtm(), ...readUtmFromSearch() };
+  getEntry();
+  const incoming = readUtmFromSearch();
+  const merged: UtmParams = Object.keys(incoming).length ? incoming : readStoredUtm();
   if (isBrowser() && Object.keys(merged).length > 0) {
     try {
       window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
@@ -71,7 +99,8 @@ export function captureUtm(): UtmParams {
 
 /** UTM vigentes (URL + almacenados). */
 export function getUtm(): UtmParams {
-  return { ...readStoredUtm(), ...readUtmFromSearch() };
+  const incoming = readUtmFromSearch();
+  return Object.keys(incoming).length ? incoming : readStoredUtm();
 }
 
 /** Agrega los UTM vigentes a una ruta interna, sin duplicarlos. */
@@ -80,13 +109,14 @@ export function withUtm(path: string): string {
   const entries = Object.entries(utm).filter(([, v]) => Boolean(v));
   if (entries.length === 0) return path;
 
-  const [base, existingQuery = ""] = path.split("?");
+  const [route, hash] = path.split("#");
+  const [base, existingQuery = ""] = route.split("?");
   const params = new URLSearchParams(existingQuery);
   for (const [key, value] of entries) {
     if (!params.has(key)) params.set(key, value as string);
   }
   const query = params.toString();
-  return query ? `${base}?${query}` : base;
+  return (query ? `${base}?${query}` : base) + (hash ? `#${hash}` : "");
 }
 
 /**
