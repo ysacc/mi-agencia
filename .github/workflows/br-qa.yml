@@ -28,3 +28,24 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm test
+      - name: Prepare noindex static preview
+        if: github.event_name == 'push' && github.ref == 'refs/heads/improve/ga4-opt-in-ready'
+        run: |
+          test -f dist/index.html
+          test -f dist/_headers
+          test -f dist/sitemap.xml
+          test -z "$(find dist -type l -print -quit)"
+          test -z "$(find dist -type f \( -name '.env*' -o -name '*.map' -o -name '*.pem' -o -name '*.key' \) -print -quit)"
+          test "$(find dist -type f | wc -l)" -le 1000
+          test -z "$(find dist -type f -size +26214400c -print -quit)"
+          sed -i '1a\  X-Robots-Tag: noindex, nofollow' dist/_headers
+          echo "Static preview file count: $(find dist -type f | wc -l)"
+          du -sh dist
+      - name: Archive only public static preview assets
+        if: github.event_name == 'push' && github.ref == 'refs/heads/improve/ga4-opt-in-ready'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: br-cloudflare-noindex-preview
+          path: dist/
+          if-no-files-found: error
+          retention-days: 3
