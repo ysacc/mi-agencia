@@ -1,0 +1,30 @@
+name: BR Digital System QA
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [improve/ga4-opt-in-ready]
+permissions:
+  contents: read
+concurrency:
+  group: br-qa-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BR_GA4_PRIVACY_VERIFIED: '0'
+      BR_GA4_MEASUREMENT_ID: ''
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.22.1'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
