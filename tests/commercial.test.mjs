@@ -79,8 +79,8 @@ test("nombre del negocio limitado a 80 caracteres", () => {
   ).split("\n")[1];
   assert.equal(businessLine.length, "Negocio: ".length + 80);
 });
-test("SEO: quince páginas con contenido visible, canonical único y sitemap", () => {
-  const paths = ["", "web-para-negocios", "tienda-online", "sistemas-a-medida", "desarrollo-figma-react", "carta-digital-restaurantes", "web-para-servicios-y-reservas", "casos/miel-y-vainilla", "casos/academy", "casos/hogar-en-calma", "casos/rusbe-nails", "casos/nexodistrito", "web-para-pastelerias", "web-para-salones-de-belleza", "web-para-inmobiliarias"];
+test("SEO: diecisiete páginas con contenido visible, canonical único y sitemap", () => {
+  const paths = ["", "web-para-negocios", "tienda-online", "sistemas-a-medida", "desarrollo-figma-react", "carta-digital-restaurantes", "web-para-servicios-y-reservas", "casos/miel-y-vainilla", "casos/academy", "casos/hogar-en-calma", "casos/rusbe-nails", "casos/nexodistrito", "web-para-pastelerias", "web-para-salones-de-belleza", "web-para-inmobiliarias", "en", "de"];
   const sitemap = readFileSync("dist/sitemap.xml", "utf8");
   const titles = new Set();
   for (const route of paths) {

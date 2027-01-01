@@ -1523,3 +1523,5 @@ summary:focus-visible {
 .lead-card textarea { font:inherit; color:var(--navy); border:1px solid #bac8dd; border-radius:6px; padding:10px; resize:vertical; width:100%; }
 .lead-card button { margin-top:10px; }
 @media(max-width:760px) { .case-grid,.service-grid,.lead-layout { grid-template-columns:1fr; } .case-art { min-height:190px; } .case-copy { padding:20px; } }
+
+.language-switch{font-size:.78rem;white-space:nowrap;display:inline-flex;gap:5px;align-items:center}

@@ -110,6 +110,7 @@ export function WebNav() {
           <a href="#ejemplos" onClick={closeMenu}>Demos</a>
           {dropdown(groups[1])}
           <a href="#cotizar-proyecto" onClick={closeMenu}>Contacto</a>
+          <span className="language-switch" aria-label="Idioma"><a href="/en" lang="en">EN</a> · <a href="/de" lang="de">DE</a></span>
           <WhatsAppLink location="menu" className="button nav-cta">
             Hablemos <span aria-hidden="true">↗</span>
           </WhatsAppLink>
