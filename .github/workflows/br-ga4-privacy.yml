@@ -1,0 +1,67 @@
+name: BR GA4 privacy qualification
+on:
+  push:
+    branches: [improve/ga4-privacy-release]
+permissions:
+  contents: read
+concurrency:
+  group: br-ga4-privacy-release
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.22.1'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - name: Build isolated synthetic QA (no Google traffic)
+        env:
+          BR_GA4_PRIVACY_VERIFIED: '1'
+          BR_GA4_MEASUREMENT_ID: G-TESTONLY
+          BR_GA4_QA: '1'
+        run: npm run build
+      - name: Validate all routes, exclude Google ID, prohibit indexing
+        run: |
+          test -f dist/index.html
+          test -z "$(find dist -type l -print -quit)"
+          test -z "$(find dist -type f \( -name '.env*' -o -name '*.map' -o -name '*.pem' -o -name '*.key' \) -print -quit)"
+          test "$(find dist -type f | wc -l)" -le 1000
+          test -z "$(find dist -type f -size +26214400c -print -quit)"
+          test "$(grep -rl 'data-ga-id="G-TESTONLY" data-ga-qa="1"' dist --include='*.html' | wc -l)" -eq 45
+          ! grep -r 'G-YX7KPELKZD' dist
+          sed -i '1a\  X-Robots-Tag: noindex, nofollow' dist/_headers
+          node --input-type=module <<'NODE'
+          import {readFileSync,writeFileSync,existsSync,renameSync} from 'node:fs';
+          const sitemap = readFileSync('dist/sitemap.xml','utf8');
+          const routes = [...sitemap.matchAll(/<loc>(https:\/\/brdigitalsystem\.online[^<]*)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+          if(routes.length!==45 || new Set(routes).size!==45) throw Error('Expected 45 unique public canonical routes');
+          let redirects = '';
+          for (const route of routes) {
+            if(route === '/') continue;
+            if(!/^\/[a-z0-9/-]+$/.test(route) || route.endsWith('/')) throw Error('Unexpected route: '+route);
+            const source='dist'+route+'/index.html', target='dist'+route+'.html';
+            if(!existsSync(source)||existsSync(target)) throw Error('Unsafe route conversion: '+route);
+            const html=readFileSync(source,'utf8');
+            if(!html.includes('https://brdigitalsystem.online'+route)) throw Error('Missing canonical: '+route);
+            renameSync(source,target);
+            redirects += route+'/ '+route+' 301\n'+route+'/index.html '+route+' 301\n';
+          }
+          writeFileSync('dist/_redirects',redirects);
+          console.log('Verified all '+routes.length+' canonical routes; converted 44 to extension-less Pages files.');
+          NODE
+      - name: Archive only public synthetic QA assets
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: br-ga4-synthetic-qa
+          path: dist/
+          if-no-files-found: error
+          retention-days: 3
