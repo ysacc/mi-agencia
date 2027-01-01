@@ -93,7 +93,7 @@
     tracker("js",new Date());
     tracker("config",id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,allow_ad_personalization:false,allow_enhanced_conversions:false,linker:{accept_incoming:false,domains:[]},cookie_flags:"SameSite=Lax;Secure",...scope()});
     if(!qa){
-      const script=document.createElement("script");script.async=true;script.referrerPolicy="no-referrer";
+      const script=document.createElement("script");script.async=true;script.setAttribute("referrerpolicy","no-referrer");
       script.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(id)+"&l=brGaLayer";document.head.append(script);
     }
     loaded=true;
