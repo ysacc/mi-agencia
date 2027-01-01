@@ -62,7 +62,9 @@ for(const p of seoPages){await mkdir(`dist${p.path}`,{recursive:true});await wri
 const mainSet=new Set(mainRoutes.map(([route])=>route));
 for(const p of details.filter(d=>!mainSet.has(d.es))){await mkdir("dist"+p.path,{recursive:true});await writeFile("dist"+p.path+"/index.html",p.html);}
 // Disabled by default. Only the owner's verified GA4 measurement ID enables the consent UI.
-const gaId=process.env.BR_GA4_MEASUREMENT_ID || "";
+// GA4 enhanced measurement must be disabled in the web data stream before enabling.
+// Fail closed even when the measurement ID was already present in a hosting environment.
+const gaId=process.env.BR_GA4_PRIVACY_VERIFIED === "1" ? (process.env.BR_GA4_MEASUREMENT_ID || "") : "";
 if(/^G-[A-Z0-9]{5,20}$/.test(gaId)){
   for(const route of [...mainRoutes.map(([r])=>r),...seoPages.map(p=>p.path),...localizedRoutes,...details.map(p=>p.path)]){
     const f="dist"+(route==="/"?"":route)+"/index.html";
