@@ -53,7 +53,8 @@
     let entry={},utm={};try{entry=JSON.parse(sessionStorage.getItem("brds_entry")||"{}")||{};utm=JSON.parse(sessionStorage.getItem("brds_utm")||"{}")||{};}catch{/* private mode */}
     let referrer=entry.referrer;try{const u=new URL(document.referrer);if(!referrer&&u.origin!==production&&/^https?:$/.test(u.protocol))referrer=u.hostname;}catch{/* no referrer */}
     const safe={page_location:production+path,page_title:"BR Digital System "+path,page_language:({es:"es-PE",en:"en",de:"de"})[document.documentElement.lang.split("-")[0]]||"es-PE",landing_page:routes.has(entry.landing)?entry.landing:path,page_referrer:safeReferrer(referrer),ignore_referrer:!safeReferrer(referrer)};
-    for(const [k,allowed] of Object.entries(campaignTokens)){const value=query.get(k)||utm[k];if(allowed.has(value))safe[k]=value;}
+    const campaignFields={utm_source:"campaign_source",utm_medium:"campaign_medium",utm_campaign:"campaign_name",utm_content:"campaign_content"};
+    for(const [k,allowed] of Object.entries(campaignTokens)){const value=query.get(k)||utm[k];if(allowed.has(value)){safe[k]=value;safe[campaignFields[k]]=value;}}
     return safe;
   };
   const eventNames=new Set(["page_view","click_whatsapp","click_primary_cta","lead_start","quote_prepared","view_service","click_social","form_error","cta_final_click","whatsapp_flotante_click"]);
@@ -91,7 +92,7 @@
     tracker("consent","default",denied);
     tracker("consent","update",{...denied,analytics_storage:"granted"});
     tracker("js",new Date());
-    tracker("config",id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,allow_ad_personalization:false,allow_enhanced_conversions:false,linker:{accept_incoming:false,domains:[]},cookie_flags:"SameSite=Lax;Secure",...scope()});
+    tracker("config",id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,allow_ad_personalization:false,allow_enhanced_conversions:false,linker:{accept_incoming:false,domains:[]},cookie_expires:2592000,cookie_update:false,cookie_flags:"SameSite=Lax;Secure",...scope()});
     if(!qa){
       const script=document.createElement("script");script.async=true;script.setAttribute("referrerpolicy","no-referrer");
       script.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(id)+"&l=brGaLayer";document.head.append(script);
