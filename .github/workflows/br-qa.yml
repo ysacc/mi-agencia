@@ -1,0 +1,85 @@
+name: BR Digital System QA
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [improve/ga4-opt-in-ready]
+permissions:
+  contents: read
+concurrency:
+  group: br-qa-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BR_GA4_PRIVACY_VERIFIED: '0'
+      BR_GA4_MEASUREMENT_ID: ''
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.22.1'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - name: Prepare noindex static preview
+        if: github.event_name == 'push' && github.ref == 'refs/heads/improve/ga4-opt-in-ready'
+        run: |
+          test -f dist/index.html
+          test -f dist/_headers
+          test -f dist/sitemap.xml
+          test -z "$(find dist -type l -print -quit)"
+          test -z "$(find dist -type f \( -name '.env*' -o -name '*.map' -o -name '*.pem' -o -name '*.key' \) -print -quit)"
+          test "$(find dist -type f | wc -l)" -le 1000
+          test -z "$(find dist -type f -size +26214400c -print -quit)"
+          sed -i '1a\  X-Robots-Tag: noindex, nofollow' dist/_headers
+          echo "Static preview file count: $(find dist -type f | wc -l)"
+          du -sh dist
+      - name: Archive only public static preview assets
+        if: github.event_name == 'push' && github.ref == 'refs/heads/improve/ga4-opt-in-ready'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: br-cloudflare-noindex-preview
+          path: dist/
+          if-no-files-found: error
+          retention-days: 3
+      - name: Prepare canonical Pages release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/improve/ga4-opt-in-ready'
+        run: |
+          # Preserve existing extension-less canonical URLs and protect only test hostnames.
+          test "$(sed -n '2p' dist/_headers | tr -d '\r')" = '  X-Robots-Tag: noindex, nofollow'
+          sed -i '2d' dist/_headers
+          printf '\nhttps://br-digital-system-pilot.pages.dev/*\n  X-Robots-Tag: noindex, nofollow\n' >> dist/_headers
+          node --input-type=module <<'NODE'
+          import {readFileSync,writeFileSync,existsSync,renameSync} from 'node:fs';
+          const sitemap = readFileSync('dist/sitemap.xml','utf8');
+          const routes = [...sitemap.matchAll(/<loc>(https:\/\/brdigitalsystem\.online[^<]*)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+          if(routes.length!==45 || new Set(routes).size!==45) throw Error('Expected 45 unique public canonical routes');
+          let redirects = '';
+          for (const route of routes) {
+            if(route === '/') continue;
+            if(!/^\/[a-z0-9/-]+$/.test(route) || route.endsWith('/')) throw Error('Unexpected route: '+route);
+            const source='dist'+route+'/index.html', target='dist'+route+'.html';
+            if(!existsSync(source)||existsSync(target)) throw Error('Unsafe route conversion: '+route);
+            const html=readFileSync(source,'utf8');
+            if(!html.includes('https://brdigitalsystem.online'+route)) throw Error('Missing canonical: '+route);
+            renameSync(source,target);
+            redirects += route+'/ '+route+' 301\n'+route+'/index.html '+route+' 301\n';
+          }
+          writeFileSync('dist/_redirects',redirects);
+          console.log('Verified all '+routes.length+' canonical routes; converted 44 to extension-less Pages files.');
+          NODE
+      - name: Archive canonical Pages release with analytics disabled
+        if: github.event_name == 'push' && github.ref == 'refs/heads/improve/ga4-opt-in-ready'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: br-cloudflare-canonical-release
+          path: dist/
+          if-no-files-found: error
+          retention-days: 3

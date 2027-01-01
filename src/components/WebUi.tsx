@@ -4,13 +4,14 @@ import { ChevronDown } from "lucide-react";
 import { BRAND } from "../lib/site";
 import { buildWhatsAppUrl } from "../lib/whatsapp";
 import { trackWhatsAppClick } from "../lib/analytics";
+import { t, lang } from "../lib/i18n";
 
 export function WhatsAppLink({
   children,
   location,
-  service = "Páginas web",
+  service = t("Páginas web", "Websites", "Websites"),
   className = "button primary",
-  message = "Hola BR Digital System, quiero una página web para mi negocio.",
+  message = t("Hola BR Digital System, quiero una página web para mi negocio.", "Hello BR Digital System, I would like a website for my business.", "Hallo BR Digital System, ich möchte eine Website für mein Unternehmen."),
 }: {
   children: ReactNode;
   location: string;
@@ -49,17 +50,17 @@ export function WebNav() {
   }, []);
   function closeMenu() { setOpen(false); setExpanded(null); }
   const groups = [
-    { id: "services", label: "Servicios", links: [
-      ["Qué hacemos", "servicios", "Web, SEO y marketing digital"],
-      ["Soluciones para tu negocio", "soluciones", "Tiendas, reservas y sistemas"],
-      ["Por dónde empezar", "ofertas", "Figma, landing o automatización"],
-      ["Por sector", "sectores", "Soluciones según tu actividad"],
+    { id: "services", label: t("Servicios", "Services", "Leistungen"), links: [
+      [t("Qué hacemos", "What we do", "Was wir tun"), "servicios", t("Web, SEO y marketing digital", "Web, SEO and digital marketing", "Web, SEO und digitales Marketing")],
+      [t("Soluciones para tu negocio", "Solutions for your business", "Lösungen für Ihr Unternehmen"), "soluciones", t("Tiendas, reservas y sistemas", "Online shops, bookings and systems", "Onlineshops, Buchungen und Systeme")],
+      [t("Por dónde empezar", "Where to start", "Wo Sie anfangen können"), "ofertas", t("Figma, landing o automatización", "Figma, landing pages or automation", "Figma, Landingpages oder Automatisierung")],
+      [t("Por sector", "By industry", "Nach Branche"), "sectores", t("Soluciones según tu actividad", "Solutions tailored to your industry", "Lösungen für Ihre Branche")],
     ] },
-    { id: "plans", label: "Planes", links: [
-      ["Desarrollo web", "planes", "Planes de pago único"],
-      ["Marketing mensual", "marketing", "Contenido y presencia en redes"],
-      ["Web + marketing", "combos", "Combos para empezar"],
-      ["Calcula tu presupuesto", "cotizador", "Personaliza una estimación"],
+    { id: "plans", label: t("Planes", "Plans", "Pakete"), links: [
+      [t("Desarrollo web", "Web development", "Webentwicklung"), "planes", t("Planes de pago único", "One-time payment plans", "Pakete mit Einmalzahlung")],
+      [t("Marketing mensual", "Monthly marketing", "Monatliches Marketing"), "marketing", t("Contenido y presencia en redes", "Content and social presence", "Inhalte und Social-Media-Auftritt")],
+      [t("Web + marketing", "Web + marketing", "Web + Marketing"), "combos", t("Combos para empezar", "Starter bundles", "Einsteigerpakete")],
+      [t("Calcula tu presupuesto", "Calculate your quote", "Preis berechnen"), "cotizador", t("Personaliza una estimación", "Customize an estimate", "Individuelles Angebot kalkulieren")],
     ] },
   ];
   function dropdown(group: (typeof groups)[number]) {
@@ -73,11 +74,11 @@ export function WebNav() {
   return (
     <header className="web-header">
       <div className="wrap nav-inner">
-        <a className="brand" href="#inicio" aria-label={`${BRAND}, inicio`}>
+        <a className="brand" href="#inicio" aria-label={`${BRAND}, ${t("inicio", "home", "Start")}`}>
           <img src="/images/favicon-192.png" width="42" height="42" alt="" />
           <span>
             BR <b>Digital System</b>
-            <small>TECNOLOGÍA PARA TU CRECIMIENTO</small>
+            <small>{t("TECNOLOGÍA PARA TU CRECIMIENTO", "TECHNOLOGY FOR YOUR GROWTH", "TECHNOLOGIE FÜR IHR WACHSTUM")}</small>
           </span>
         </a>
         <button
@@ -87,12 +88,12 @@ export function WebNav() {
           aria-controls="main-nav"
           onClick={() => { setOpen(!open); setExpanded(null); }}
         >
-          {open ? "Cerrar ✕" : "Menú ☰"}
+          {open ? t("Cerrar ✕", "Close ✕", "Schließen ✕") : t("Menú ☰", "Menu ☰", "Menü ☰")}
         </button>
         <nav
           id="main-nav"
           className={open ? "nav-links is-open" : "nav-links"}
-          aria-label="Navegación principal"
+          aria-label={t("Navegación principal", "Main navigation", "Hauptnavigation")}
           onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setExpanded(null); }}
           onKeyDown={(e) => {
             if (e.key === "Escape") {
@@ -104,15 +105,17 @@ export function WebNav() {
             }
           }}
         >
-          <a href="#inicio" onClick={closeMenu}>Inicio</a>
+          <a href="#inicio" onClick={closeMenu}>{t("Inicio", "Home", "Start")}</a>
           {dropdown(groups[0])}
-          <a href="#casos" onClick={closeMenu}>Proyectos</a>
-          <a href="#ejemplos" onClick={closeMenu}>Demos</a>
+          <a href="#casos" onClick={closeMenu}>{t("Proyectos", "Projects", "Projekte")}</a>
+          <a href="#ejemplos" onClick={closeMenu}>{t("Demos", "Demos", "Demos")}</a>
           {dropdown(groups[1])}
-          <a href="#cotizar-proyecto" onClick={closeMenu}>Contacto</a>
-          <span className="language-switch" aria-label="Idioma"><a href="/en" lang="en">EN</a> · <a href="/de" lang="de">DE</a></span>
+          <a href="#cotizar-proyecto" onClick={closeMenu}>{t("Contacto", "Contact", "Kontakt")}</a>
+          <span className="language-switch" aria-label={t("Idioma", "Language", "Sprache")}>
+            <a href="/" lang="es" aria-current={lang === "es" ? "page" : undefined} aria-label="Español">ES</a> · <a href="/en" lang="en" aria-current={lang === "en" ? "page" : undefined} aria-label="English">EN</a> · <a href="/de" lang="de" aria-current={lang === "de" ? "page" : undefined} aria-label="Deutsch">DE</a>
+          </span>
           <WhatsAppLink location="menu" className="button nav-cta">
-            Hablemos <span aria-hidden="true">↗</span>
+            {t("Hablemos", "Let’s talk", "Kontakt aufnehmen")} <span aria-hidden="true">↗</span>
           </WhatsAppLink>
         </nav>
       </div>
@@ -130,49 +133,49 @@ export function SitePreview({
         <i />
         <i />
         <i />
-        <span>tu-negocio.pe</span>
+        <span>{t("tu-negocio.pe", "your-business.pe", "ihr-unternehmen.pe")}</span>
       </div>
       <div className="preview-content">
         <div className="preview-nav">
           <b>
             {variant === "food"
-              ? "MESA"
+              ? t("MESA", "TABLE", "TAFEL")
               : variant === "consulting"
                 ? "NEXO"
-                : "ESTUDIO."}
+                : t("ESTUDIO.", "STUDIO.", "STUDIO.")}
           </b>
-          <span>Inicio · Nosotros · Contacto</span>
+          <span>{t("Inicio · Nosotros · Contacto", "Home · About us · Contact", "Start · Über uns · Kontakt")}</span>
         </div>
         <div className="preview-body">
           <div>
             <small>
               {variant === "food"
-                ? "HECHO CON DEDICACIÓN"
-                : "IDEAS QUE TOMAN FORMA"}
+                ? t("HECHO CON DEDICACIÓN", "MADE WITH CARE", "MIT LIEBE GEMACHT")
+                : t("IDEAS QUE TOMAN FORMA", "IDEAS TAKING SHAPE", "IDEEN NEHMEN FORM AN")}
             </small>
             <h3>
               {variant === "food" ? (
                 <>
-                  El sabor de
+                  {t("El sabor de", "The taste of", "Der Geschmack von")}
                   <br />
-                  sentirse en casa.
+                  {t("sentirse en casa.", "feeling at home.", "Zuhause.")}
                 </>
               ) : variant === "consulting" ? (
                 <>
-                  Tu próximo
+                  {t("Tu próximo", "Your next", "Ihr nächster")}
                   <br />
-                  gran paso.
+                  {t("gran paso.", "big step.", "großer Schritt.")}
                 </>
               ) : (
                 <>
-                  Diseño que
+                  {t("Diseño que", "Design that", "Design, das")}
                   <br />
-                  deja huella.
+                  {t("deja huella.", "leaves a mark.", "Spuren hinterlässt.")}
                 </>
               )}
             </h3>
-            <p>Un espacio para mostrar lo que hace único a tu negocio.</p>
-            <span className="preview-button">Conoce más ↗</span>
+            <p>{t("Un espacio para mostrar lo que hace único a tu negocio.", "A place to show what makes your business unique.", "Ein Ort, an dem Sie zeigen, was Ihr Unternehmen einzigartig macht.")}</p>
+            <span className="preview-button">{t("Conoce más ↗", "Learn more ↗", "Mehr erfahren ↗")}</span>
           </div>
           <div className="preview-art">
             <div className="art-ring" />
@@ -180,8 +183,8 @@ export function SitePreview({
           </div>
         </div>
         <div className="preview-bottom">
-          <span>01 / TU ESENCIA</span>
-          <span>Ideas claras. Grandes posibilidades.</span>
+          <span>{t("01 / TU ESENCIA", "01 / YOUR ESSENCE", "01 / IHRE ESSENZ")}</span>
+          <span>{t("Ideas claras. Grandes posibilidades.", "Clear ideas. Great possibilities.", "Klare Ideen. Große Möglichkeiten.")}</span>
         </div>
       </div>
     </div>

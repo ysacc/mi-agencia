@@ -1,5 +1,6 @@
 import React from "react";
 import { BRAND } from "../campaignConfig";
+import { lang, localePath, t } from "../../lib/i18n";
 import { useCampaign } from "../lib/campaignContext";
 import { withUtm } from "../../lib/utm";
 
@@ -11,40 +12,67 @@ import { withUtm } from "../../lib/utm";
  * (`/images/logo-og.jpg`) se generan a partir de `/images/logoempresa.png`.
  * Si cambia el logo, hay que regenerar esos derivados.
  */
-const links: Record<string,[string,string]> = {
-  "/web-para-negocios":["/en/business-websites","/de/unternehmenswebseiten"],
-  "/tienda-online":["/en/online-stores","/de/online-shops"],
-  "/sistemas-a-medida":["/en/custom-software","/de/individuelle-software"],
-};
 const CampaignHeader: React.FC = () => {
-  const [en,de] = links[useCampaign().path] ?? ["/en","/de"];
+  const campaign = useCampaign();
+  const spanishPath = "/" + campaign.id;
   return (
-  <header className="cmp-header">
-    <div className="cmp-container cmp-header-inner">
-      <a
-        className="cmp-brand"
-        href={withUtm("/")}
-        aria-label={`${BRAND} — inicio`}
-      >
-        <img
-          className="cmp-brand-logo"
-          src="/images/favicon-192.png"
-          alt=""
-          width={40}
-          height={40}
-          decoding="async"
-        />
-        <span className="cmp-brand-text">
-          BR <span className="cmp-brand-accent">Digital System</span>
-        </span>
-      </a>
+    <header className="cmp-header">
+      <div className="cmp-container cmp-header-inner">
+        <a
+          className="cmp-brand"
+          href={withUtm(localePath("/"))}
+          aria-label={`${BRAND} — ${t("inicio", "home", "Start")}`}
+        >
+          <img
+            className="cmp-brand-logo"
+            src="/images/favicon-192.png"
+            alt=""
+            width={40}
+            height={40}
+            decoding="async"
+          />
+          <span className="cmp-brand-text">
+            BR <span className="cmp-brand-accent">Digital System</span>
+          </span>
+        </a>
 
-      <a className="cmp-header-back" href={withUtm("/")}>
-        <span aria-hidden="true">←</span> Ir al sitio principal
-      </a>
-      <span className="cmp-header-back" aria-label="Idioma"><a href={withUtm(en)} lang="en">EN</a> · <a href={withUtm(de)} lang="de">DE</a></span>
-    </div>
-  </header>
+        <a className="cmp-header-back" href={withUtm(localePath("/"))}>
+          <span aria-hidden="true">←</span>{" "}
+          {t("Ir al sitio principal", "Go to main site", "Zur Hauptwebsite")}
+        </a>
+        <span
+          className="cmp-header-back"
+          aria-label={t("Idioma", "Language", "Sprache")}
+        >
+          <a
+            href={withUtm(spanishPath)}
+            lang="es"
+            aria-current={lang === "es" ? "page" : undefined}
+            aria-label="Español"
+          >
+            ES
+          </a>{" "}
+          ·{" "}
+          <a
+            href={withUtm(localePath(spanishPath, "en"))}
+            lang="en"
+            aria-current={lang === "en" ? "page" : undefined}
+            aria-label="English"
+          >
+            EN
+          </a>{" "}
+          ·{" "}
+          <a
+            href={withUtm(localePath(spanishPath, "de"))}
+            lang="de"
+            aria-current={lang === "de" ? "page" : undefined}
+            aria-label="Deutsch"
+          >
+            DE
+          </a>
+        </span>
+      </div>
+    </header>
   );
 };
 

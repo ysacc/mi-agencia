@@ -1,4 +1,5 @@
 import React from "react";
+import { t } from "../../../lib/i18n";
 import Icon from "../Icon";
 
 /**
@@ -12,39 +13,53 @@ const SystemMockup: React.FC = () => (
   <div
     className="cmp-mock cmp-mock-system"
     role="img"
-    aria-label="Panel de control a medida con módulos, indicadores y tabla de operaciones"
+    aria-label={t(
+      "Panel de control a medida con módulos, indicadores y tabla de operaciones",
+      "Custom dashboard with modules, metrics and operations table",
+      "Individuelles Dashboard mit Modulen, Kennzahlen und Betriebstabelle",
+    )}
   >
     <div className="cmp-window cmp-window-wide">
       <div className="cmp-window-bar">
         <span className="cmp-dot" />
         <span className="cmp-dot" />
         <span className="cmp-dot" />
-        <span className="cmp-window-url">panel.tuempresa.com</span>
+        <span className="cmp-window-url">
+          {t(
+            "panel.tuempresa.com",
+            "dashboard.yourcompany.com",
+            "dashboard.ihrunternehmen.de",
+          )}
+        </span>
       </div>
 
       <div className="cmp-window-body cmp-dash">
         <aside className="cmp-dash-side">
           <span className="cmp-dash-side-item is-active">
             <Icon name="dashboard" size={16} />
-            <em>Resumen</em>
+            <em>{t("Resumen", "Overview", "Übersicht")}</em>
           </span>
           <span className="cmp-dash-side-item">
             <Icon name="users" size={16} />
-            <em>Clientes</em>
+            <em>{t("Clientes", "Customers", "Kunden")}</em>
           </span>
           <span className="cmp-dash-side-item">
             <Icon name="box" size={16} />
-            <em>Operaciones</em>
+            <em>{t("Operaciones", "Operations", "Betrieb")}</em>
           </span>
           <span className="cmp-dash-side-item">
             <Icon name="shield" size={16} />
-            <em>Permisos</em>
+            <em>{t("Permisos", "Permissions", "Rechte")}</em>
           </span>
         </aside>
 
         <div className="cmp-dash-main">
           <div className="cmp-dash-kpis">
-            {["Pendientes", "En proceso", "Completado"].map((label) => (
+            {[
+              t("Pendientes", "Pending", "Offen"),
+              t("En proceso", "In progress", "In Arbeit"),
+              t("Completado", "Completed", "Abgeschlossen"),
+            ].map((label) => (
               <div className="cmp-kpi" key={label}>
                 <span className="cmp-kpi-label">{label}</span>
                 <span className="cmp-line cmp-line-sm" />
@@ -77,8 +92,16 @@ const SystemMockup: React.FC = () => (
     <div className="cmp-auto-card">
       <Icon name="plug" size={18} />
       <div>
-        <p className="cmp-auto-title">Tarea automática</p>
-        <p className="cmp-auto-text">Se ejecuta sin intervención manual</p>
+        <p className="cmp-auto-title">
+          {t("Tarea automática", "Automated task", "Automatische Aufgabe")}
+        </p>
+        <p className="cmp-auto-text">
+          {t(
+            "Se ejecuta sin intervención manual",
+            "Runs without manual intervention",
+            "Läuft ohne manuelles Eingreifen",
+          )}
+        </p>
       </div>
     </div>
   </div>

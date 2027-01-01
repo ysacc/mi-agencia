@@ -279,3 +279,238 @@ export const seoPages = [
   ]
 }
 ];
+
+// Equivalent content for every Spanish SEO detail page, with the same four
+// sections and related-link ordering. Strings are translated, not re-invented.
+export const seoTranslations = {
+  "/desarrollo-figma-react": {
+    en: ["Figma to React and Next.js implementation for agencies in Peru",
+      "From your Figma design to a website ready for review",
+      "Work with BR Digital System if you are a designer or agency and need development capacity without expanding your permanent team. We start with one page or feature and agreed deliverables.",
+      [
+        ["What you share with us","A link to the Figma file with read access, mobile and desktop views, interaction states, fonts and requirements. If error states or sizes are missing, we agree them before estimating."],
+        ["What we implement","Responsive components with React or Next.js, TypeScript where appropriate, routes, forms and API connections according to scope. We can work in your repository or deliver the code in a new one."],
+        ["How we estimate an initial delivery","We identify sections, states, interactions and backend dependencies. We agree a milestone, review date and price before starting. You can start with a single screen or a set of fixes without commissioning an entire website."],
+        ["Delivery criteria","We test navigation, form states, mobile and desktop sizes and the build. Further integrations or revisions are agreed explicitly; hosting and domain are quoted separately when applicable."]
+      ], ["View the Academy case", "Custom software"]],
+    de: ["Figma-zu-React- und Next.js-Umsetzung für Agenturen in Peru",
+      "Vom Figma-Design zur Website, bereit zur Abnahme",
+      "Arbeiten Sie mit BR Digital System zusammen, wenn Sie als Designer oder Agentur Entwicklungskapazitäten benötigen, ohne Ihr festes Team zu erweitern. Wir beginnen mit einer Seite oder Funktion und vereinbarten Liefergegenständen.",
+      [
+        ["Was Sie uns bereitstellen","Einen Link zur Figma-Datei mit Lesezugriff, Mobil- und Desktopansichten, Interaktionszustände, Schriften und Anforderungen. Fehlende Fehlerzustände oder Bildschirmgrößen stimmen wir vor der Schätzung ab."],
+        ["Was wir umsetzen","Responsive Komponenten mit React oder Next.js, bei Bedarf TypeScript, Routen, Formulare und API-Anbindungen gemäß Umfang. Wir können in Ihrem Repository arbeiten oder den Code in einem neuen bereitstellen."],
+        ["Wie wir die erste Lieferung kalkulieren","Wir bestimmen Abschnitte, Zustände, Interaktionen und Backend-Abhängigkeiten. Meilenstein, Prüftermin und Preis werden vor Beginn vereinbart. Sie können mit einer einzelnen Ansicht oder einer Reihe von Korrekturen beginnen."],
+        ["Abnahmekriterien","Wir prüfen Navigation, Formularzustände, Mobil- und Desktopgrößen sowie den Build. Weitere Integrationen oder Korrekturrunden werden ausdrücklich vereinbart; Hosting und Domain werden gegebenenfalls separat angeboten."]
+      ], ["Academy-Projekt ansehen", "Individuelle Software"]]
+  },
+  "/carta-digital-restaurantes": {
+    en: ["Digital QR menus and websites for restaurants in Peru",
+      "A digital menu your customers can view on their phones",
+      "A menu organised by category, with photographs, prices that can be updated according to scope, opening hours and enquiry options. Designed for cafés, bakeries and restaurants currently sharing PDFs or photographs by chat.",
+      [
+        ["What customers need at the table","A QR code should open a readable menu without installing an app. Text should remain legible in changing light, and drinks, dishes and prices should be easy to find without downloading a large file."],
+        ["What's included in a digital menu website","We can implement categories, product details and branch-specific options. For frequent changes, we quote an administration panel. If you only need to display a stable menu, we can start with a simpler version."],
+        ["How to connect the menu to orders","For delivery or collection, add a WhatsApp button that identifies the customer's intent. If you need a cart, variants, inventory or payment integration, we review these requirements before quoting an online store."],
+        ["What to send for an estimate","Your current menu, authorised photographs, branches, opening hours, business details and how you update prices today. If you have a printed QR code, share its destination; we avoid changing it without checking that it still works."]
+      ], ["Miel y Vainilla case", "Websites for bakeries", "Online store"]],
+    de: ["Digitale QR-Speisekarten und Websites für Restaurants in Peru",
+      "Eine digitale Speisekarte, die Ihre Gäste per Smartphone aufrufen können",
+      "Eine nach Kategorien geordnete Speisekarte mit Fotos, je nach Umfang aktualisierbaren Preisen, Öffnungszeiten und Kontaktmöglichkeiten. Für Cafés, Bäckereien und Restaurants, die bisher PDF-Dateien oder Fotos per Chat teilen.",
+      [
+        ["Was Ihre Gäste am Tisch brauchen","Der QR-Code sollte eine gut lesbare Speisekarte öffnen, ohne dass eine App installiert werden muss. Der Text muss bei wechselndem Licht lesbar sein; Getränke, Gerichte und Preise sollten ohne großen Dateidownload auffindbar sein."],
+        ["Was eine digitale Speisekarte umfasst","Wir können Kategorien, Produktdetails und standortspezifische Varianten umsetzen. Für häufige Änderungen bieten wir eine Verwaltungsoberfläche separat an. Bei einer weitgehend unveränderten Speisekarte kann eine einfachere Version genügen."],
+        ["Wie Sie Bestellungen anbinden","Für Lieferung oder Abholung kann ein WhatsApp-Button den Kundenwunsch übermitteln. Falls Warenkorb, Varianten, Lagerbestand oder Zahlungsintegration benötigt werden, prüfen wir diese Anforderungen vor dem Angebot für einen Online-Shop."],
+        ["Was wir für die Kalkulation brauchen","Aktuelle Speisekarte, freigegebene Fotos, Standorte, Öffnungszeiten, Geschäftsdaten und Ihren heutigen Ablauf für Preisänderungen. Wenn Sie bereits einen QR-Code gedruckt haben, teilen Sie dessen Zieladresse mit; wir ändern sie nicht ohne Funktionsprüfung."]
+      ], ["Miel y Vainilla-Projekt", "Websites für Konditoreien", "Online-Shop"]]
+  },
+  "/web-para-servicios-y-reservas": {
+    en: ["Websites for home services and appointments in Peru",
+      "Receive enquiries from customers who need your services",
+      "A website for businesses offering appointments or home visits: cleaning, beauty, maintenance and professional services. Present what you do, where you work and how a visit can be requested.",
+      [
+        ["Information that avoids endless chats","Define visit duration, included services, exclusions, coverage areas and what the customer needs to provide. If the price depends on location or complexity, explain why instead of advertising a rate you cannot honour."],
+        ["Quotations without complex scheduling","We start with a form or WhatsApp link requesting the area, desired service and preferred date. A booking remains pending until your team confirms the slot; we never present an unverified date as available."],
+        ["If your team needs more control","A booking system with assignments, statuses, tracking and role-based permissions can be quoted separately. Payments or automated scheduling are not essential at the initial launch if you are still validating demand."],
+        ["Prepare the brief","Share actual services and coverage areas, team capacity, cancellation conditions and contact channels. We identify what can be published and what still needs manual confirmation."]
+      ], ["LimpiaGo case", "Rusbe Nails case", "Software and automation"]],
+    de: ["Websites für Dienstleistungen zu Hause und Termine in Peru",
+      "Erhalten Sie Anfragen von Menschen, die Ihre Leistungen benötigen",
+      "Eine Website für Unternehmen mit Terminen oder Hausbesuchen: Reinigung, Kosmetik, Wartung und professionelle Dienstleistungen. Präsentieren Sie, was Sie tun, wo Sie tätig sind und wie ein Besuch angefragt werden kann.",
+      [
+        ["Informationen, die endlose Chats vermeiden","Definieren Sie Besuchsdauer, enthaltene Leistungen, Ausschlüsse, Einsatzgebiete und die erforderliche Mitwirkung der Kunden. Wenn der Preis vom Standort oder Aufwand abhängt, erklären Sie das, statt einen nicht einhaltbaren Preis anzugeben."],
+        ["Anfragen ohne komplexe Terminverwaltung","Wir beginnen mit einem Formular oder WhatsApp-Link für Einsatzgebiet, gewünschte Leistung und Wunschdatum. Die Buchung bleibt offen, bis Ihr Team den Termin bestätigt; ungeprüfte Termine werden nicht als verfügbar angezeigt."],
+        ["Wenn Ihr Team mehr Kontrolle benötigt","Ein Terminsystem mit Zuweisungen, Status, Nachverfolgung und rollenbasierten Berechtigungen kann separat kalkuliert werden. Zahlungen oder automatische Terminvergabe müssen beim Start nicht integriert sein, wenn Sie die Nachfrage noch prüfen."],
+        ["Bereiten Sie die Anforderungen vor","Teilen Sie Ihre tatsächlichen Leistungen, Einsatzgebiete, Teamkapazität, Stornobedingungen und Kontaktwege mit. Wir prüfen, was veröffentlicht werden kann und was weiterhin manuell bestätigt werden muss."]
+      ], ["LimpiaGo-Projekt", "Rusbe Nails-Projekt", "Software und Automatisierung"]]
+  },
+  "/casos/miel-y-vainilla": {
+    en: ["Miel y Vainilla case study: catalogue and digital orders",
+      "Miel y Vainilla: from products to a structured enquiry",
+      "A family bakery project in eastern Lima. Its public website showcases cakes, desserts, snacks, events and wholesale offers, with a path to WhatsApp. This demonstrates published functionality, not proof of increased sales.",
+      [
+        ["The problem it addresses","A business with several products, formats and order types needs to present an offer customers can explore without asking for every photograph and price by chat."],
+        ["The visible solution","A catalogue with categories, product listings, presentations and toppings, event and wholesale sections. It also communicates delivery coverage and advance notice for orders."],
+        ["The customer journey","Explore products, choose a presentation and continue an enquiry via WhatsApp. Event enquiries may begin with a request for a proposal based on guest numbers and budget."],
+        ["What other businesses can adopt","Organise the catalogue according to actual buyer decisions, show the conditions upfront and give each product a clear enquiry route. Before relying on automated stock and payments, validate the operating model."]
+      ], ["Websites for bakeries", "Build an online store", "Create a digital menu"]],
+    de: ["Miel y Vainilla: Fallstudie zu Katalog und digitalen Bestellungen",
+      "Miel y Vainilla: vom Produkt zur strukturierten Anfrage",
+      "Ein Familienprojekt einer Konditorei im Osten Limas. Die öffentliche Website zeigt Torten, Desserts, Häppchen, Veranstaltungen und Großhandelsangebote mit einem Weg zu WhatsApp. Das Beispiel zeigt veröffentlichte Funktionen, keinen Nachweis höherer Umsätze.",
+      [
+        ["Die Ausgangsfrage","Ein Unternehmen mit mehreren Produkten, Formaten und Bestellarten benötigt ein Angebot, das Kunden selbst erkunden können, ohne jedes Foto und jeden Preis per Chat anzufragen."],
+        ["Die sichtbare Lösung","Katalog mit Kategorien, Produktseiten, Varianten und Toppings sowie Bereichen für Veranstaltungen und Großhandel. Auch Liefergebiete und notwendige Vorlaufzeiten für Bestellungen werden kommuniziert."],
+        ["Der Weg des Kunden","Produkte erkunden, eine Variante auswählen und die Anfrage per WhatsApp fortsetzen. Bei Veranstaltungen kann die Anfrage mit Gästezahl und Budget beginnen."],
+        ["Was andere Unternehmen übernehmen können","Den Katalog an tatsächlichen Kaufentscheidungen ausrichten, Bedingungen von Anfang an zeigen und jedem Produkt einen klaren Anfrageweg geben. Vor automatisiertem Lagerbestand und Zahlungen wird zunächst das Betriebsmodell geprüft."]
+      ], ["Websites für Konditoreien", "Online-Shop erstellen", "Digitale Speisekarte erstellen"]]
+  },
+  "/casos/academy": {
+    en: ["Ysacc Roncal Academy case study: education website and enquiries",
+      "Academy: organise programmes and make enquiries easier",
+      "Ysacc Roncal's own educational project. The website presents learning paths, web development programmes, curricula and contact options. We do not present unverified enrolment numbers or commercial outcomes.",
+      [
+        ["The need","A person considering web development studies needs to identify which programme suits their level, how long it lasts and what they will gain. An education website should make that comparison easy."],
+        ["What can be explored","The homepage explains the methodology and displays different paths. The Frontend React programme presents its curriculum, duration and capstone project, with options to request information."],
+        ["How the offer is organised","Information is divided by programme and level with links to details. Each visitor can review an offer without losing access to the menu or contact options."],
+        ["Application to other projects","The same approach works for academies, courses and consultancies: one page per actual offer, specific descriptions and a clear contact action. Any private learning platform routes should not be published as commercial pages."]
+      ], ["Build a professional website", "Implement Figma to React"]],
+    de: ["Ysacc Roncal Academy: Fallstudie zu Bildungswebsite und Anfragen",
+      "Academy: Programme strukturieren und Anfragen erleichtern",
+      "Ein eigenes Bildungsprojekt von Ysacc Roncal. Die Website präsentiert Lernpfade, Webentwicklungsprogramme, Lehrpläne und Kontaktmöglichkeiten. Nicht überprüfte Einschreibezahlen oder geschäftliche Ergebnisse werden nicht angegeben.",
+      [
+        ["Der Bedarf","Wer Webentwicklung studieren möchte, muss erkennen, welches Programm zum Niveau passt, wie lange es dauert und was es vermittelt. Eine Bildungswebsite sollte diesen Vergleich erleichtern."],
+        ["Was sich erkunden lässt","Die Startseite erklärt die Methodik und zeigt verschiedene Lernpfade. Das Frontend-React-Programm stellt Lehrplan, Dauer und Abschlussprojekt vor und bietet Möglichkeiten, Informationen anzufragen."],
+        ["Wie das Angebot organisiert ist","Die Informationen sind nach Programmen und Niveaus mit Links zu den Details gegliedert. Besucher können ein Angebot prüfen, ohne den Zugang zu Menü und Kontakt zu verlieren."],
+        ["Übertragbarkeit auf weitere Projekte","Derselbe Ansatz eignet sich für Akademien, Kurse und Beratungen: eine Seite pro tatsächlichem Angebot, konkrete Beschreibungen und eine klare Kontaktmöglichkeit. Ein etwaiger privater Campus sollte nicht als kommerzielle Seite veröffentlicht werden."]
+      ], ["Professionelle Website erstellen", "Figma zu React umsetzen"]]
+  },
+  "/casos/hogar-en-calma": {
+    en: ["LimpiaGo case study: home cleaning and customer enquiries",
+      "LimpiaGo: from service to visit request",
+      "A published home cleaning project in Lima. Its website offers maintenance, deep cleaning and recurring visits, organises information by service and district, and enables WhatsApp enquiries. We show no unverified booking numbers or outcomes.",
+      [
+        ["A service dependent on coverage","Visits are coordinated by area, tasks and availability. The offer explains indicative prices and the information a visitor needs to provide before the team confirms a visit."],
+        ["A clear journey","Visitors compare services, view recommendations, select a district and preferred date, and prepare an enquiry. The website explains that a WhatsApp message does not constitute a confirmed booking."],
+        ["What the site simplifies","Service and area pages guide visitors. The form collects context so the team can verify scope, supplies and availability without starting the conversation from scratch."],
+        ["Adapting it to other services","The same pattern works for maintenance, home care and professional services. Scheduling, assignments or payments are defined separately according to operating capacity."]
+      ], ["Service and appointment websites", "Custom software"]],
+    de: ["LimpiaGo: Fallstudie zu Haushaltsreinigung und Anfragen",
+      "LimpiaGo: von der Dienstleistung zur Besuchsanfrage",
+      "Ein veröffentlichtes Haushaltsreinigungsprojekt in Lima. Die Website bietet Unterhalts- und Grundreinigung sowie regelmäßige Einsätze, strukturiert Informationen nach Leistung und Stadtteil und ermöglicht Anfragen per WhatsApp. Keine unbestätigten Buchungszahlen oder Ergebnisse werden angegeben.",
+      [
+        ["Ein Angebot, das vom Einsatzgebiet abhängt","Besuche werden nach Gebiet, Aufgaben und Verfügbarkeit koordiniert. Das Angebot nennt Richtpreise und erläutert, welche Informationen vor der Besuchsbestätigung benötigt werden."],
+        ["Ein klarer Ablauf","Besucher vergleichen Leistungen, lesen Empfehlungen, wählen Stadtteil und Wunschdatum und bereiten eine Anfrage vor. Die Website erklärt, dass der Versand per WhatsApp keine bestätigte Buchung darstellt."],
+        ["Was die Website vereinfacht","Eigene Seiten für Leistungen und Gebiete bieten Orientierung. Das Formular sammelt Kontext, damit das Team Umfang, Material und Verfügbarkeit prüfen kann, ohne ein Gespräch bei null beginnen zu müssen."],
+        ["Anpassung an andere Dienstleistungen","Dasselbe Muster eignet sich für Wartung, Haushaltshilfe und professionelle Leistungen. Terminverwaltung, Zuweisungen oder Zahlungen werden je nach Betriebskapazität separat definiert."]
+      ], ["Websites für Dienstleistungen und Termine", "Individuelle Software"]]
+  },
+  "/casos/rusbe-nails": {
+    en: ["Rusbe Nails case study: manicure catalogue and appointments",
+      "Rusbe Nails: showcase treatments and simplify appointments",
+      "A published nail and manicure business project in Ate. The public website presents services with base prices, a gallery and locations, with access to WhatsApp enquiries. The case describes the public site, not business metrics or confirmed bookings.",
+      [
+        ["A visual decision","Clients need to recognise styles and techniques, know the base price and see where the business operates before requesting an appointment. Services, gallery and location are organised for mobile."],
+        ["The visible catalogue","The offer distinguishes polish, strengthening and extension systems. Base prices and relevant details are shown so enquiries can start from a specific treatment."],
+        ["Contact without false bookings","Booking links take visitors to Rusbe Nails' commercial channel. Date, technique, length and final price are confirmed with the business. We do not present automated availability or an active scheduling system."],
+        ["Application to other salons","A similar solution works for barbers, hairdressers and beauty studios: a readable catalogue, authorised examples, location and enquiry message. Real-time booking needs validation and additional scope."]
+      ], ["Websites for beauty salons", "Service and appointment websites"]],
+    de: ["Rusbe Nails: Fallstudie zu Manikürekatalog und Terminen",
+      "Rusbe Nails: Behandlungen präsentieren und Terminanfragen erleichtern",
+      "Ein veröffentlichtes Projekt für Maniküre und Nageldesign in Ate. Die öffentliche Website zeigt Leistungen mit Grundpreisen, eine Galerie und Standorte sowie Kontakt per WhatsApp. Die Fallstudie beschreibt die Website, keine Geschäftszahlen oder bestätigten Buchungen.",
+      [
+        ["Eine visuelle Entscheidung","Kundinnen müssen Stile und Techniken erkennen, Grundpreise kennen und den Standort finden, bevor sie einen Termin anfragen. Leistungen, Galerie und Standort sind mobil übersichtlich angeordnet."],
+        ["Der sichtbare Katalog","Das Angebot unterscheidet Lackierung, Verstärkung und Verlängerungssysteme. Grundpreise und relevante Details erlauben eine gezielte Anfrage zu einer bestimmten Leistung."],
+        ["Kontakt ohne falsche Buchungen","Reservierungslinks führen zum Geschäftskanal von Rusbe Nails. Termin, Technik, Länge und Endpreis werden mit dem Studio bestätigt. Automatische Verfügbarkeit oder ein aktives Terminverwaltungssystem werden nicht behauptet."],
+        ["Übertragbarkeit auf andere Studios","Eine ähnliche Lösung eignet sich für Barbershops, Friseure und Kosmetikstudios: ein lesbarer Katalog, freigegebene Arbeitsbeispiele, Standort und Anfrage. Echtzeit-Terminvergabe muss geprüft und separat geplant werden."]
+      ], ["Websites für Kosmetikstudios", "Websites für Dienstleistungen und Termine"]]
+  },
+  "/casos/nexodistrito": {
+    en: ["NexoDistrito case study: digital portal with multiple sections",
+      "NexoDistrito: an entry point to different content experiences",
+      "A published original digital project bringing games, anime, manga, news and guides into one navigable ecosystem. It demonstrates content architecture and web experience distribution; we make no claims about community size, revenue or business performance.",
+      [
+        ["A homepage that guides visitors","Visitors can choose a portal section rather than browsing a single catalogue. The main page offers entry points to the different experiences within the ecosystem."],
+        ["Separating products and content","Sections use their own routes and subdomains to organise games, guides, news and other publications. This distribution enables each area to evolve separately."],
+        ["Navigation and continuity","The portal offers navigation between its areas and an installation option where the browser supports it. The design keeps the main destination visible for visitors arriving via search or links."],
+        ["What your business can adopt","A publication, educational platform or resource catalogue can organise products with shared navigation, dedicated entries and a maintainable content structure. Accounts, external integrations and monetisation require separate analysis."]
+      ], ["Custom software", "Figma to React implementation"]],
+    de: ["NexoDistrito: Fallstudie zu einem digitalen Portal mit mehreren Bereichen",
+      "NexoDistrito: ein Einstiegspunkt zu unterschiedlichen Inhalten",
+      "Ein veröffentlichtes eigenes Digitalprojekt, das Spiele, Anime, Manga, Nachrichten und Leitfäden in einem vernetzten Angebot vereint. Es veranschaulicht Inhaltsarchitektur und die Verteilung digitaler Erlebnisse; wir machen keine unbelegten Angaben zu Community, Einnahmen oder geschäftlicher Leistung.",
+      [
+        ["Eine Startseite, die Orientierung bietet","Besucher können einen Portalbereich auswählen, statt einen einzigen Katalog zu durchsuchen. Die Einstiegsseite bietet Zugänge zu den unterschiedlichen Bereichen des Ökosystems."],
+        ["Produkte und Inhalte trennen","Die Bereiche nutzen eigene Routen und Subdomains, um Spiele, Leitfäden, Nachrichten und andere Veröffentlichungen zu strukturieren. Dadurch können sie sich unabhängig weiterentwickeln."],
+        ["Navigation und Kontinuität","Das Portal bietet Navigation zwischen den Bereichen und, sofern vom Browser unterstützt, eine Installationsoption. Das Design hält das Hauptziel für Nutzer sichtbar, die über Suche oder Links kommen."],
+        ["Was Ihr Unternehmen übernehmen kann","Ein Medium, eine Bildungsplattform oder ein Ressourcenkatalog kann Angebote mit gemeinsamer Navigation, eigenen Einträgen und wartbarer Inhaltsstruktur organisieren. Konten, externe Integrationen und Monetarisierung werden separat geprüft."]
+      ], ["Individuelle Software", "Figma-zu-React-Umsetzung"]]
+  },
+  "/web-para-pastelerias": {
+    en: ["Websites and catalogues for bakeries and pastry shops in Peru",
+      "A digital catalogue for cakes, desserts and special orders",
+      "We design websites for bakeries and pastry shops that need to organise their catalogue and receive order enquiries without exchanging dozens of photographs and messages.",
+      [
+        ["A catalogue based on customer decisions","Organise by cake type, portions, flavour, presentation and occasion. Distinguish the base price from extras or personalised products and explain required advance notice."],
+        ["Orders requiring more information","For a special order, customer and business must agree the date, quantity, flavour, decoration, collection or delivery. We can prepare a WhatsApp message with these useful questions without treating the order as confirmed."],
+        ["Events, wholesale and inventory","If you sell food for events or wholesale products, separate those enquiries from the retail catalogue. Cart, automatic inventory, payments and administration panels are quoted after defining how each order is confirmed."],
+        ["What to share before estimating","Share your actual menu, prices, owned or authorised photographs, portions, delivery zones and advance-order conditions. We'll review what to show first so the catalogue remains sustainable to maintain."]
+      ], ["Published example: Miel y Vainilla", "Online store", "Digital menus for restaurants"]],
+    de: ["Websites und Kataloge für Konditoreien in Peru",
+      "Ein digitaler Katalog für Torten, Desserts und Sonderbestellungen",
+      "Wir gestalten Websites für Konditoreien und Bäckereien, die ihren Katalog organisieren und Bestellanfragen erhalten möchten, ohne Dutzende Fotos und Nachrichten austauschen zu müssen.",
+      [
+        ["Ein Katalog nach Kundenentscheidungen","Gliedern Sie nach Tortensorte, Portionen, Geschmack, Präsentation und Anlass. Unterscheiden Sie Grundpreise von Extras oder personalisierten Produkten und erklären Sie notwendige Vorlaufzeiten."],
+        ["Bestellungen mit Informationsbedarf","Bei Sonderbestellungen müssen Kunde und Betrieb Datum, Menge, Geschmack, Dekoration, Abholung oder Lieferung vereinbaren. Wir können eine WhatsApp-Nachricht mit diesen Fragen vorbereiten, ohne die Bestellung als bestätigt darzustellen."],
+        ["Veranstaltungen, Großhandel und Bestand","Wenn Sie Häppchen für Veranstaltungen oder Großhandelsprodukte verkaufen, trennen Sie diese Anfragen vom Einzelhandelskatalog. Warenkorb, automatischer Bestand, Zahlungen und Verwaltung werden nach Festlegung des Bestellablaufs kalkuliert."],
+        ["Was wir vor der Kalkulation benötigen","Teilen Sie tatsächliches Sortiment, Preise, eigene oder freigegebene Fotos, Portionsgrößen, Liefergebiete und Vorlaufbedingungen mit. Wir prüfen, was zuerst gezeigt werden sollte, damit der Katalog dauerhaft pflegbar bleibt."]
+      ], ["Veröffentlichtes Beispiel: Miel y Vainilla", "Online-Shop", "Digitale Speisekarten für Restaurants"]]
+  },
+  "/web-para-salones-de-belleza": {
+    en: ["Websites for beauty salons, barbers and nail studios",
+      "A website that turns your beauty services into enquiries",
+      "For salons, barbers and nail studios: a digital presence that showcases treatments, base prices, a gallery, opening hours and location before a customer requests an appointment.",
+      [
+        ["Explain which service the customer is looking for","Separate treatments and techniques with indicative durations, base prices and conditions. Explain what depends on length, design or complexity to avoid discrepancies at the appointment."],
+        ["Photographs that help people choose","A gallery of original work, with publication permission where identifiable customers appear, helps clients select a style. We prioritise mobile-optimised images and manageable categories."],
+        ["From enquiry to appointment","The initial version can prepare a WhatsApp enquiry with the chosen service and preferred date. Only your business confirms availability. Real-time calendars, deposits and reminders are scoped and quoted separately."],
+        ["What to share to start","Share locations, opening hours, treatments, base prices, extras, authorised photographs and contact channels. This helps us decide whether a landing page or a more extensive catalogue is appropriate."]
+      ], ["Published example: Rusbe Nails", "Service and appointment websites", "Business websites"]],
+    de: ["Websites für Kosmetikstudios, Barbershops und Nagelstudios",
+      "Eine Website, mit der Ihre Kosmetikleistungen zu Anfragen führen",
+      "Für Salons, Barbershops und Nagelstudios: ein digitaler Auftritt, der Behandlungen, Grundpreise, Galerie, Öffnungszeiten und Standort vor einer Terminanfrage zeigt.",
+      [
+        ["Erklären, welche Leistung der Kunde sucht","Trennen Sie Behandlungen und Techniken mit Richtdauer, Grundpreisen und Bedingungen. Erläutern Sie, was von Länge, Design oder Aufwand abhängt, um Unterschiede beim Termin zu vermeiden."],
+        ["Fotos, die bei der Auswahl helfen","Eine Galerie eigener Arbeiten mit Veröffentlichungserlaubnis, wenn Kunden erkennbar sind, hilft bei der Stilwahl. Wir setzen auf mobil optimierte Bilder und überschaubare Kategorien."],
+        ["Von der Anfrage zum Termin","Die erste Version kann eine WhatsApp-Anfrage mit gewählter Leistung und Wunschdatum vorbereiten. Nur Ihr Unternehmen bestätigt den Termin. Echtzeitkalender, Anzahlungen und Erinnerungen werden separat geplant und kalkuliert."],
+        ["Was wir zum Start brauchen","Standorte, Öffnungszeiten, Behandlungsliste, Grundpreise, Extras, freigegebene Fotos und Kontaktwege. So entscheiden wir, ob eine Landingpage reicht oder ein größerer Katalog sinnvoll ist."]
+      ], ["Veröffentlichtes Beispiel: Rusbe Nails", "Websites für Dienstleistungen und Termine", "Unternehmenswebsites"]]
+  },
+  "/web-para-inmobiliarias": {
+    en: ["Websites for real estate agencies and property catalogues in Peru",
+      "Present properties clearly and receive useful enquiries",
+      "A website for real estate agencies and brokers who need to present properties, areas and commercial services in their own catalogue with verifiable information and a contact channel.",
+      [
+        ["Listings that avoid unnecessary questions","Each property should state the transaction type, approximate location, area, features, authorised photographs, price and currency when they can be published. We do not recommend showing exact addresses if that compromises privacy."],
+        ["Help visitors find properties","For relatively stable inventory, a simple catalogue may be sufficient. With more listings, search by district, type, price and status can make browsing easier; filters are agreed according to the data you actually maintain."],
+        ["An enquiry with context","The contact button can include a property reference and the purpose of the enquiry. Availability and visits are verified with your agent before confirmation. CRM, maps, feeds and administration panels require specific scope."],
+        ["What we need to estimate","Provide sample listings, authorised photographs, up-to-date fields, areas, visiting process and who maintains the inventory. We define a useful first deliverable before estimating complex integrations."]
+      ], ["Custom software", "Business websites", "Project enquiry"]],
+    de: ["Websites für Immobilienagenturen und Objektkataloge in Peru",
+      "Präsentieren Sie Immobilien klar und erhalten Sie aussagekräftige Anfragen",
+      "Eine Website für Immobilienagenturen und Makler, die Objekte, Gebiete und Leistungen in einem eigenen Katalog mit überprüfbaren Informationen und Kontaktmöglichkeit präsentieren möchten.",
+      [
+        ["Objektprofile, die unnötige Fragen vermeiden","Jedes Objekt sollte Transaktionsart, ungefähren Standort, Fläche, Merkmale, freigegebene Fotos, Preis und Währung nennen, soweit veröffentlichbar. Genaue Adressen empfehlen wir nicht, wenn dadurch Privatsphäre gefährdet wird."],
+        ["Besuchern bei der Objektsuche helfen","Bei weitgehend stabilem Bestand kann ein einfacher Katalog genügen. Bei mehr Objekten erleichtert die Suche nach Stadtteil, Typ, Preis und Status das Entdecken; Filter richten sich nach den tatsächlich gepflegten Daten."],
+        ["Eine Anfrage mit Kontext","Der Kontaktbutton kann die Objektreferenz und den Anfragezweck enthalten. Verfügbarkeit und Besichtigungen werden vor Bestätigung mit Ihrem Makler geprüft. CRM, Karten, Feeds und Verwaltung benötigen einen spezifischen Umfang."],
+        ["Was wir für die Kalkulation benötigen","Beispiellistings, freigegebene Fotos, aktuelle Felder, Gebiete, Besichtigungsablauf und Verantwortliche für die Bestandspflege. Vor komplexen Integrationen definieren wir eine sinnvolle Erstlieferung."]
+      ], ["Individuelle Software", "Unternehmenswebsites", "Projektanfrage"]]
+  }
+};
+
+// These existing images are the real homepage screenshots also used on the
+// agency's portfolio carousel. They are not mockups or performance evidence.
+export const caseScreenshots = {
+  "/casos/miel-y-vainilla": ["/images/portfolio/miel-real.png", "Miel y Vainilla"],
+  "/casos/academy": ["/images/portfolio/academy-real.png", "Ysacc Roncal Academy"],
+  "/casos/hogar-en-calma": ["/images/portfolio/hogar-real.png", "LimpiaGo"],
+  "/casos/rusbe-nails": ["/images/portfolio/rusbe-real.png", "Rusbe Nails"],
+  "/casos/nexodistrito": ["/images/portfolio/nexo-real.png", "NexoDistrito"]
+};

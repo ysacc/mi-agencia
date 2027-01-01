@@ -19,6 +19,7 @@
   for (const link of document.querySelectorAll('a[href^="https://wa.me/51928577224?"]')) {
     const url = new URL(link.href);
     const message = url.searchParams.get("text") || "";
+    link.addEventListener("click",()=>window.gtag?.("event","click_whatsapp",{cta_location:"commercial_detail"}));
     if (ref) { url.searchParams.set("text", message + "\n\nRef. " + ref); link.href = url.href; }
   }
 })();

@@ -1,31 +1,134 @@
-// Each route is paired to its Spanish counterpart and carries unique,
- // deliberately localized commercial copy rather than automatic substitution.
+// Stable path mappings for all 14 details. SEO details share an identical
+// HTML template across Spanish, English and German.
+import { seoPages, seoTranslations, caseScreenshots } from "./seo-pages.mjs";
 const domain="https://brdigitalsystem.online";
 const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const pages=[
 ["/web-para-negocios","business-websites","unternehmenswebseiten",["Business website design","A clear, responsive presence for your business. Present your services, contact details and a compelling route to enquiry.","A first launch","Choose one page with the sections that matter most. We review your text, branding and customer contact flow before deciding the scope.","SEO and delivery","Responsive layout, initial technical SEO and contact links are included according to plan; hosting and maintenance are separate."],["Webdesign für Unternehmen","Ein klarer, responsiver Webauftritt für Ihr Unternehmen. Präsentieren Sie Leistungen, Kontaktdaten und einen einfachen Weg zur Anfrage.","Der erste Start","Wählen Sie eine Seite mit den wichtigsten Abschnitten. Vor der Festlegung des Umfangs prüfen wir Texte, Marke und Kontaktablauf.","SEO und Lieferung","Responsive Darstellung, initiale technische SEO und Kontaktdaten gemäß Paket; Hosting und Wartung separat." ]],
 ["/tienda-online","online-stores","online-shops",["Online stores and digital catalogues","Make products easy to find, compare and enquire about on desktop and mobile.","Catalogue and order flow","Decide product categories, variants, stock, delivery areas and which information customers need before buying.","Integrations and payments","Payment gateways, inventory management, delivery and admin panels require separate scoping and testing."],["Online-Shops und digitale Kataloge","Produkte auf Mobilgeräten und Desktop einfach finden, vergleichen und anfragen.","Katalog und Bestellablauf","Definieren Sie Kategorien, Varianten, Bestand, Liefergebiete und benötigte Kundeninformationen.","Integrationen und Zahlungen","Zahlungsanbieter, Lagerverwaltung, Lieferung und Verwaltungsoberflächen werden separat geplant und getestet."]],
 ["/sistemas-a-medida","custom-software","individuelle-software",["Custom software and automation","Build software that fits your team's workflow, with clear milestones and agreed requirements.","Start with a useful module","We review your process, existing tools, access permissions and integration requirements. Start with one dashboard, API or workflow.","Delivery and maintenance","Define acceptance criteria, tests, source code and deployment arrangements before implementation. Hosting and ongoing support are agreed separately."],["Individuelle Software und Automatisierung","Software passend zu Ihren Arbeitsabläufen, mit klaren Meilensteinen und vereinbarten Anforderungen.","Mit einem sinnvollen Modul beginnen","Wir prüfen Prozesse, vorhandene Werkzeuge, Zugriffsrechte und Integrationen. Beginnen Sie mit einem Dashboard, einer API oder einem Workflow.","Lieferung und Wartung","Abnahmekriterien, Tests, Quellcode und Bereitstellung werden vor Umsetzung vereinbart. Hosting und laufender Support separat."]],
-["/desarrollo-figma-react","figma-to-react","figma-zu-react",["Figma to React and Next.js","Implementation support for agencies and designers who have an approved Figma design.","What you supply","Share a read-access Figma file, desktop and mobile designs, interaction states, fonts and requirements.","What we deliver","Responsive React/Next.js components, TypeScript where appropriate and agreed API or form integration. We test navigation, states, breakpoints and the build."],["Figma zu React und Next.js","Entwicklungsunterstützung für Agenturen und Designer mit freigegebenen Figma-Entwürfen.","Was Sie bereitstellen","Figma-Datei mit Lesezugriff, Desktop- und Mobilansichten, Interaktionszustände, Schriften und Anforderungen.","Was wir liefern","Responsive React/Next.js-Komponenten, bei Bedarf TypeScript und vereinbarte API- oder Formularintegration. Navigation, Zustände, Bildschirmgrößen und Build werden geprüft."]],
-["/carta-digital-restaurantes","restaurant-qr-menu","restaurant-qr-speisekarte",["Digital QR menus for restaurants","A mobile-friendly menu for cafés, bakeries and restaurants with categories, photos, opening hours and enquiries.","At the table","Customers scan a QR code and see a readable menu without installing an app or downloading a large PDF.","Ordering and updates","Show contact links for takeaway and delivery. Administration, cart, variations, stock and payments are scoped separately."],["Digitale QR-Speisekarten für Restaurants","Mobile Speisekarte für Cafés, Konditoreien und Restaurants mit Kategorien, Fotos, Öffnungszeiten und Kontakt.","Am Tisch","Gäste scannen einen QR-Code und lesen die Speisekarte ohne App oder umfangreichen PDF-Download.","Bestellungen und Aktualisierung","Kontaktlinks für Abholung und Lieferung. Verwaltung, Warenkorb, Varianten, Bestand und Zahlungen werden separat geplant."]],
-["/web-para-servicios-y-reservas","service-booking-websites","webseiten-dienstleistungen-termine",["Service and appointment websites","Show services, coverage areas and appointment enquiry options for mobile and home service businesses.","Reduce repetitive messages","Describe services, duration, exclusions, coverage areas and pricing conditions clearly.","Appointment enquiries","Prepare a message with the requested service, location and preferred date. An enquiry never confirms availability; real booking calendars can be scoped separately."],["Webseiten für Dienstleistungen und Termine","Zeigen Sie Leistungen, Einsatzgebiete und Terminanfragen bei mobilen und haushaltsnahen Dienstleistungen.","Wiederholte Nachrichten vermeiden","Beschreiben Sie Leistungen, Dauer, Ausschlüsse, Einsatzgebiete und Preisbedingungen klar.","Terminanfragen","Eine Nachricht mit Leistung, Ort und Wunschdatum vorbereiten. Anfragen bestätigen keine Verfügbarkeit; echte Buchungskalender werden separat geplant."]],
-["/casos/miel-y-vainilla","projects/miel-y-vainilla","projekte/miel-y-vainilla",["Miel y Vainilla: bakery catalogue","A published family bakery project in Lima, with cakes, desserts, events and wholesale enquiries.","Offer structured around the customer","The site groups products into categories and shows presentations, order requirements and delivery coverage.","From product to enquiry","Customers can explore products and prepare a WhatsApp enquiry. The project demonstrates published features, not verified revenue growth."],["Miel y Vainilla: Konditoreikatalog","Veröffentlichtes Familienprojekt in Lima mit Torten, Desserts, Veranstaltungen und Großhandelsanfragen.","Angebot aus Kundensicht","Die Website gliedert Produkte in Kategorien und zeigt Varianten, Bestellbedingungen und Liefergebiete.","Vom Produkt zur Anfrage","Kunden können Produkte erkunden und eine WhatsApp-Anfrage vorbereiten. Das Projekt zeigt veröffentlichte Funktionen, keine nachgewiesene Umsatzentwicklung."],"https://mielyvainilla.lat/"],
-["/casos/academy","projects/academy","projekte/academy",["Ysacc Roncal Academy: training website","A published educational project presenting learning paths, curricula and programme enquiries.","Choose a training programme","Visitors can review programme details, intended audience, methodology and course information.","Application to education","Clear routes per programme and a way to enquire can help training providers organize information. No unverified enrolment figures are claimed."],["Ysacc Roncal Academy: Bildungswebseite","Veröffentlichtes Bildungsprojekt mit Lernpfaden, Lehrplänen und Programmanfragen.","Ein Programm auswählen","Besucher können Programmmerkmale, Zielgruppe, Methodik und Kursinformationen prüfen.","Übertragbar auf Bildungsanbieter","Klare Programmseiten und Kontaktmöglichkeiten helfen Bildungsanbietern, Informationen zu strukturieren. Keine unbelegten Einschreibezahlen."],"https://academy.ysaccroncal.dev/"],
-["/casos/hogar-en-calma","projects/limpiago","projekte/limpiago",["LimpiaGo: home cleaning website","A published cleaning service project in Lima with district coverage, service information and quote requests in Spanish, English and German.","Coverage and pricing context","Visitors compare services and provide their district, preferred date and requirements for review.","Enquiry rather than reservation","The team confirms availability and scope; the website does not treat WhatsApp preparation as a confirmed booking."],["LimpiaGo: Webseite für Haushaltsreinigung","Veröffentlichtes Reinigungsprojekt in Lima mit Einsatzgebieten, Leistungsinformationen und Angebotsanfragen auf Spanisch, Englisch und Deutsch.","Einsatzgebiete und Preisrahmen","Besucher vergleichen Leistungen und geben Stadtteil, Wunschdatum sowie Anforderungen zur Prüfung an.","Anfrage statt Buchung","Das Team bestätigt Verfügbarkeit und Umfang; eine vorbereitete WhatsApp-Nachricht gilt nicht als bestätigte Buchung."],"https://limpiago.lat/"],
-["/casos/rusbe-nails","projects/rusbe-nails","projekte/rusbe-nails",["Rusbe Nails: beauty service catalogue","A published manicure website in Ate showing services, base rates, gallery and appointment enquiries.","A mobile-first visual catalogue","The site distinguishes techniques and shows relevant information so visitors can decide what to ask for.","Enquiries with context","The salon confirms appointment date, technique, price and availability. No booking statistics are presented."],["Rusbe Nails: Kosmetikkatalog","Veröffentlichte Nagelstudio-Webseite in Ate mit Leistungen, Grundpreisen, Galerie und Terminanfragen.","Mobiler visueller Katalog","Die Seite unterscheidet Techniken und zeigt relevante Informationen, damit Besucher gezielt anfragen können.","Anfragen mit Kontext","Das Studio bestätigt Datum, Technik, Preis und Verfügbarkeit. Es werden keine Buchungsstatistiken behauptet."],"https://rusbe-nails.vercel.app/"],
-["/casos/nexodistrito","projects/nexodistrito","projekte/nexodistrito",["NexoDistrito: multi-section digital portal","A published original portal organizing games, anime, manga, news and guides.","Navigation and information architecture","The entry page offers access to multiple experiences. Separate routes and subdomains organize content areas.","Built for maintainable content","Shared navigation provides context when readers arrive from search or links. This case does not claim audience or earnings figures."],["NexoDistrito: digitales Portal mit mehreren Bereichen","Veröffentlichtes eigenes Portal für Spiele, Anime, Manga, Nachrichten und Leitfäden.","Navigation und Informationsarchitektur","Die Einstiegsseite führt zu mehreren Angeboten. Getrennte Routen und Subdomains strukturieren Inhaltsbereiche.","Wartbare Inhalte","Gemeinsame Navigation bietet Orientierung bei Zugriff über Suche oder Links. Keine unbelegten Nutzer- oder Einnahmezahlen."],"https://nexodistrito.lat/"],
-["/web-para-pastelerias","bakery-websites","konditorei-webseiten",["Websites for bakeries and pastry shops","Show cakes, desserts and custom orders in a clear digital catalogue.","Organize how customers order","Group by cake, serving size, flavour and occasion. Distinguish base prices from extras and communicate lead times.","Events and wholesale","Separate event and wholesale enquiries from retail. Share current products, prices, authorized photos and delivery zones to start."],["Webseiten für Bäckereien und Konditoreien","Torten, Desserts und Sonderbestellungen übersichtlich digital präsentieren.","Bestellungen strukturieren","Nach Torte, Portion, Geschmack und Anlass gruppieren. Grundpreise von Zusatzleistungen trennen und Vorlaufzeiten angeben.","Veranstaltungen und Großhandel","Veranstaltungs- und Großhandelsanfragen vom Einzelhandel trennen. Aktuelle Produkte, Preise, freigegebene Fotos und Liefergebiete bereitstellen."]],
-["/web-para-salones-de-belleza","beauty-salon-websites","kosmetikstudio-webseiten",["Websites for beauty salons and nail studios","Present treatments, base prices, gallery, opening hours and location before a client requests an appointment.","Help visitors choose","Clarify techniques, indicative duration, base price and possible extras. Use optimized, authorized photos.","From enquiry to appointment","WhatsApp can carry the selected service and preferred time. The salon confirms availability; actual live booking and reminders are separate scope."],["Webseiten für Kosmetik- und Nagelstudios","Behandlungen, Grundpreise, Galerie, Öffnungszeiten und Standort vor einer Terminanfrage präsentieren.","Besuchern bei der Auswahl helfen","Techniken, ungefähre Dauer, Grundpreise und mögliche Extras erklären. Optimierte, freigegebene Fotos verwenden.","Von der Anfrage zum Termin","WhatsApp kann gewählte Leistung und Wunschzeit übertragen. Das Studio bestätigt die Verfügbarkeit; Live-Buchungen und Erinnerungen separat."]],
-["/web-para-inmobiliarias","real-estate-websites","immobilien-webseiten",["Websites and property catalogues","Organize property information, neighbourhoods and qualified enquiries for agencies and independent brokers.","Clear property listings","Show approximate location, property type, size, authorized photos, operation and price. Protect precise addresses when necessary.","Enquiries with a property reference","Keep availability and visits subject to confirmation. Search filters, maps, CRM and inventory management are individually scoped."],["Immobilien-Webseiten und Objektkataloge","Objektinformationen, Stadtteile und qualifizierte Anfragen für Agenturen und Makler strukturieren.","Klare Objektbeschreibungen","Ungefähren Standort, Objekttyp, Größe, freigegebene Fotos, Angebot und Preis zeigen. Genaue Adressen bei Bedarf schützen.","Anfragen mit Objektreferenz","Verfügbarkeit und Besichtigungen erst nach Bestätigung. Suchfilter, Karten, CRM und Bestandsverwaltung individuell planen."]]
+["/desarrollo-figma-react","figma-to-react","figma-zu-react"],
+["/carta-digital-restaurantes","restaurant-qr-menu","restaurant-qr-speisekarte"],
+["/web-para-servicios-y-reservas","service-booking-websites","webseiten-dienstleistungen-termine"],
+["/casos/miel-y-vainilla","projects/miel-y-vainilla","projekte/miel-y-vainilla"],
+["/casos/academy","projects/academy","projekte/academy"],
+["/casos/hogar-en-calma","projects/limpiago","projekte/limpiago"],
+["/casos/rusbe-nails","projects/rusbe-nails","projekte/rusbe-nails"],
+["/casos/nexodistrito","projects/nexodistrito","projekte/nexodistrito"],
+["/web-para-pastelerias","bakery-websites","konditorei-webseiten"],
+["/web-para-salones-de-belleza","beauty-salon-websites","kosmetikstudio-webseiten"],
+["/web-para-inmobiliarias","real-estate-websites","immobilien-webseiten"]
 ];
-export function detailAlternates(es){
- const item=pages.find(p=>p[0]===es);
- if(!item)return "";
- return [["es-PE",es],["en","/en/"+item[1]],["de","/de/"+item[2]],["x-default",es]].map(([code,route])=>`<link rel="alternate" hreflang="${code}" href="${domain+route}">`).join("");
+const ui = {
+  es: {
+    code: "es-PE", locale: "es_PE", home: "Inicio", nav: "Navegación",
+    services: "Servicios", cases: "Casos", contact: "Contacto",
+    project: "PROYECTO PUBLICADO", solutions: "SOLUCIONES BR · PERÚ",
+    quote: "Solicitar cotización por WhatsApp", visit: "Ver proyecto publicado",
+    viewCases: "Ver proyectos reales", quoteTitle: "¿Quieres cotizar tu proyecto?",
+    quoteText: "Comparte tu necesidad y plazo. Confirmamos alcance, disponibilidad y presupuesto antes de iniciar.",
+    chat: "Conversar por WhatsApp", related: "También te puede interesar",
+    footer: "Desarrollo web en Perú", greeting: "Hola BR Digital System, quisiera una cotización. Llegué desde: ",
+    screenshot: "Captura real del sitio publicado", screenshotAlt: "Captura de pantalla de la página de inicio pública de"
+  },
+  en: {
+    code: "en", locale: "en_US", home: "Home", nav: "Navigation",
+    services: "Services", cases: "Projects", contact: "Contact",
+    project: "PUBLISHED PROJECT", solutions: "BR SOLUTIONS · PERU",
+    quote: "Request a quote on WhatsApp", visit: "View published project",
+    viewCases: "View real projects", quoteTitle: "Would you like a quote for your project?",
+    quoteText: "Tell us your requirements and preferred timeline. We confirm scope, availability and budget before starting.",
+    chat: "Chat on WhatsApp", related: "You may also be interested in",
+    footer: "Web development from Peru", greeting: "Hello BR Digital System, I would like a quote. I arrived from: ",
+    screenshot: "Real screenshot of the published website", screenshotAlt: "Screenshot of the public homepage of"
+  },
+  de: {
+    code: "de", locale: "de_DE", home: "Startseite", nav: "Navigation",
+    services: "Leistungen", cases: "Projekte", contact: "Kontakt",
+    project: "VERÖFFENTLICHTES PROJEKT", solutions: "BR-LÖSUNGEN · PERU",
+    quote: "Angebot per WhatsApp anfragen", visit: "Veröffentlichtes Projekt ansehen",
+    viewCases: "Echte Projekte ansehen", quoteTitle: "Möchten Sie ein Angebot für Ihr Projekt?",
+    quoteText: "Teilen Sie uns Ihre Anforderungen und den gewünschten Zeitrahmen mit. Wir bestätigen Umfang, Verfügbarkeit und Budget vor Projektbeginn.",
+    chat: "Über WhatsApp schreiben", related: "Das könnte Sie auch interessieren",
+    footer: "Webentwicklung aus Peru", greeting: "Hallo BR Digital System, ich möchte ein Angebot anfragen. Ich komme von: ",
+    screenshot: "Echter Screenshot der veröffentlichten Website", screenshotAlt: "Screenshot der öffentlichen Startseite von"
+  }
+};
+
+function homeFor(lang) {
+  return lang === "es" ? "/" : "/" + lang;
 }
+
+export function localizedDetailPath(es, lang) {
+  if (lang === "es") return es;
+  if (es === "/") return homeFor(lang);
+  if (es.startsWith("/#")) return homeFor(lang) + es.slice(1);
+  const item = pages.find(p => p[0] === es);
+  if (!item) throw new Error("Missing localized route for " + es);
+  return "/" + lang + "/" + item[lang === "en" ? 1 : 2];
+}
+
+export function detailAlternates(es) {
+  if (!pages.some(p=>p[0]===es)) return "";
+  return [["es-PE", es], ["en", localizedDetailPath(es, "en")],
+    ["de", localizedDetailPath(es, "de")], ["x-default", es]]
+    .map(([code, route])=>`<link rel="alternate" hreflang="${code}" href="${domain+route}">`).join("");
+}
+
+function pageFor(page, lang) {
+  if (lang === "es") return page;
+  const translation = seoTranslations[page.path]?.[lang];
+  if (!translation) throw new Error("Missing detail translation " + page.path + " " + lang);
+  const [title, heading, intro, sections, links] = translation;
+  if (sections.length !== page.sections.length || links.length !== page.links.length) {
+    throw new Error("Incomplete detail translation " + page.path + " " + lang);
+  }
+  return { ...page, title, heading, intro, sections,
+    links: page.links.map(([, path], i) => [links[i], path]) };
+}
+
+function realScreenshot(page, x) {
+  const screenshot = caseScreenshots[page.path];
+  if (!screenshot) return "";
+  const [src, brand] = screenshot;
+  return `<figure class="wrap card"><img src="${esc(src)}" width="1849" height="886" alt="${esc(x.screenshotAlt+" "+brand)}" style="display:block;width:100%;height:auto;border-radius:12px" loading="lazy" decoding="async"><figcaption>${esc(x.screenshot+" · "+brand)}</figcaption></figure>`;
+}
+
+function renderDetail(page, lang) {
+  const x = ui[lang];
+  const home = homeFor(lang);
+  const path = localizedDetailPath(page.path, lang);
+  const url = domain+path;
+  const title = page.title+" | BR Digital System";
+  const desc = page.intro;
+  const wa = "https://wa.me/51928577224?text="+encodeURIComponent(x.greeting+page.title+".");
+  const schema = {"@context":"https://schema.org","@graph":[
+    {"@type":"WebPage","name":title,"url":url,"description":desc,"inLanguage":x.code,
+      "publisher":{"@type":"Organization","name":"BR Digital System","url":domain+"/"}},
+    {"@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":x.home,"item":domain+home},
+      {"@type":"ListItem","position":2,"name":page.title,"item":url}]}
+  ]};
+  const langs = ["es","en","de"].map(code=>`<a href="${localizedDetailPath(page.path,code)}" lang="${code}"${code===lang?' aria-current="page"':''}>${code.toUpperCase()}</a>`).join("");
+  const homeSection = id => home+"#"+id;
+  const photo = realScreenshot(page,x);
+  return `<!doctype html>
+<html lang="${x.code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${detailAlternates(page.path)}<meta name="robots" content="index, follow, max-image-preview:large"><meta property="og:type" content="website"><meta property="og:locale" content="${x.locale}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain}/images/logo-og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/images/favicon-192.png"><link rel="stylesheet" href="/seo.css"><script type="application/ld+json">${JSON.stringify(schema).replaceAll("<","\\u003c")}</script></head><body><header><div class="wrap bar"><a class="brand" href="${home}"><img src="/images/favicon-192.png" alt="" width="38" height="38">BR Digital System</a><nav aria-label="${esc(x.nav)}"><a href="${homeSection("servicios")}">${esc(x.services)}</a><a href="${homeSection("casos")}">${esc(x.cases)}</a><a href="${homeSection("cotizar-proyecto")}">${esc(x.contact)}</a>${langs}</nav></div></header><main><div class="hero"><div class="wrap"><p class="breadcrumbs"><a href="${home}">${esc(x.home)}</a> / ${esc(page.title)}</p><p class="eyebrow">${esc(page.external?x.project:x.solutions)}</p><h1>${esc(page.heading)}</h1><p>${esc(desc)}</p><div class="actions"><a class="button primary" href="${esc(wa)}">${esc(x.quote)} ↗</a>${page.external?`<a class="button secondary" href="${esc(page.external)}" target="_blank" rel="noopener noreferrer">${esc(x.visit)} ↗</a>`:`<a class="button secondary" href="${homeSection("casos")}">${esc(x.viewCases)}</a>`}</div></div></div>${photo}<div class="wrap grid">${page.sections.map(([h,t])=>`<section class="card"><h2>${esc(h)}</h2><p>${esc(t)}</p></section>`).join("")}</div><section class="cta"><div class="wrap"><h2>${esc(x.quoteTitle)}</h2><p>${esc(x.quoteText)}</p><div class="actions"><a class="button primary" href="${esc(wa)}">${esc(x.chat)} ↗</a><a href="mailto:brdigitalsystem.contact@gmail.com">brdigitalsystem.contact@gmail.com</a></div></div></section><section class="wrap related"><h2>${esc(x.related)}</h2>${page.links.map(([h,l])=>`<a href="${localizedDetailPath(l,lang)}">${esc(h)} ↗</a>`).join("")}</section></main><footer><div class="wrap">BR Digital System · ${esc(x.footer)} · <a href="${home}">${esc(x.home)}</a></div></footer><script src="/seo-attribution.js" defer></script></body></html>`;
+}
+
+export function renderSeoDetail(page, lang = "es") {
+  return renderDetail(pageFor(page, lang), lang);
+}
+
+// Keep the three original translated campaign routes available as fallback;
+// the React campaign renderer may replace these during prerendering.
 export const details=pages.flatMap(p=>["en","de"].map((lang,i)=>{
- const path="/"+lang+"/"+p[i+1],content=p[i+3],labels=lang==="en"?["Services and solutions","Request a quote","Visit published website","Home","Tell us what you need. We confirm scope, price and timetable after reviewing your request.","Hello BR Digital System, I would like an estimate for"]:["Leistungen und Lösungen","Angebot anfragen","Veröffentlichte Website besuchen","Startseite","Beschreiben Sie Ihre Anforderungen. Umfang, Preis und Zeitplan werden nach Prüfung vereinbart.","Hallo BR Digital System, ich möchte ein Angebot für"];
- const title=content[0]+" | BR Digital System",wa="https://wa.me/51928577224?text="+encodeURIComponent(labels[5]+" "+content[0]+".");
- const html=`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(content[1])}"><link rel="canonical" href="${domain+path}">${detailAlternates(p[0])}<meta name="robots" content="index,follow"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(content[1])}"><meta property="og:url" content="${domain+path}"><meta property="og:image" content="${domain}/images/logo-og.jpg"><link rel="icon" href="/images/favicon-192.png"><link rel="stylesheet" href="/seo.css"></head><body><header><div class="wrap bar"><a class="brand" href="/${lang}"><img src="/images/favicon-192.png" width="38" height="38" alt="">BR Digital System</a><nav><a href="/${lang}#services">${esc(labels[0])}</a><a href="/${lang}#quote">${esc(labels[1])}</a><a lang="es" href="${p[0]}">ES</a><a lang="en" href="/en/${p[1]}">EN</a><a lang="de" href="/de/${p[2]}">DE</a></nav></div></header><main><section class="hero"><div class="wrap"><p class="eyebrow">BR DIGITAL SYSTEM · PERU</p><h1>${esc(content[0])}</h1><p>${esc(content[1])}</p><div class="actions"><a class="button primary" href="${esc(wa)}">${esc(labels[1])} ↗</a>${p[5]?`<a class="button secondary" href="${p[5]}" target="_blank" rel="noopener noreferrer">${esc(labels[2])} ↗</a>`:""}</div></div></section><div class="wrap grid">${[2,4].map(k=>`<article class="card"><h2>${esc(content[k])}</h2><p>${esc(content[k+1])}</p></article>`).join("")}</div><section class="cta"><div class="wrap"><h2>${esc(labels[1])}</h2><p>${esc(labels[4])}</p><div class="actions"><a class="button primary" href="${esc(wa)}">WhatsApp ↗</a><a href="/${lang}#quote">${esc(labels[1])} ↗</a></div></div></section></main><footer><div class="wrap"><a href="/${lang}">${esc(labels[3])}</a> · BR Digital System</div></footer><script src="/seo-attribution.js" defer></script></body></html>`;
- return {path,html,es:p[0],lang};
+  const es = p[0], path = localizedDetailPath(es,lang);
+  const page = seoPages.find(item=>item.path===es);
+  if (page) return { path, html:renderSeoDetail(page,lang), es, lang };
+  const content=p[i+3];
+  const fallback={ path:es, title:content[0], heading:content[0], intro:content[1],
+    sections:[[content[2],content[3]],[content[4],content[5]]],
+    links:[[ui[lang].viewCases,"/#casos"],[ui[lang].quoteTitle,"/#cotizar-proyecto"]], external:p[5] };
+  return { path, html:renderDetail(fallback,lang), es, lang };
 }));

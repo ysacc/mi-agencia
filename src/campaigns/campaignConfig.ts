@@ -8,13 +8,12 @@
  */
 
 import { BRAND, SITE_URL } from "../lib/site";
+import { lang, localePath, t } from "../lib/i18n";
 
 export { BRAND, SITE_URL };
 
 export type CampaignId =
-  | "web-para-negocios"
-  | "tienda-online"
-  | "sistemas-a-medida";
+  "web-para-negocios" | "tienda-online" | "sistemas-a-medida";
 
 /** Acento cromático dominante de cada landing (todas parten del azul de marca). */
 export type CampaignAccent = "cyan" | "amber" | "blue";
@@ -110,5 +109,177 @@ export const CAMPAIGNS: Record<CampaignId, CampaignConfig> = {
 };
 
 export function getCampaign(id: CampaignId): CampaignConfig {
-  return CAMPAIGNS[id];
+  const base = CAMPAIGNS[id];
+  if (lang === "es") return base;
+  const path = localePath(base.path);
+  const common = { ...base, path };
+  if (id === "web-para-negocios")
+    return {
+      ...common,
+      name: t(base.name, "Business Websites", "Unternehmenswebsites"),
+      seo: {
+        title: t(
+          base.seo.title,
+          `Business websites | ${BRAND}`,
+          `Unternehmenswebsites | ${BRAND}`,
+        ),
+        description: t(
+          base.seo.description,
+          "Professional websites for local businesses, practices and entrepreneurs, with clear information, integrated WhatsApp and a contact form. Request a personalized quote.",
+          "Professionelle Websites für lokale Unternehmen, Praxen und Unternehmer mit klaren Informationen, WhatsApp und Kontaktformular. Individuelles Angebot.",
+        ),
+        canonical: SITE_URL + path,
+      },
+      whatsapp: {
+        message: t(
+          base.whatsapp.message,
+          "Hello, I came from the Business Websites campaign. I would like information about creating a website for my business.",
+          "Hallo, ich komme über die Kampagne Unternehmenswebsites. Ich hätte gerne Informationen zur Erstellung einer Website für mein Unternehmen.",
+        ),
+      },
+      cta: {
+        primary: t(
+          base.cta.primary,
+          "I want a website for my business",
+          "Ich möchte eine Unternehmenswebsite",
+        ),
+        final: t(
+          base.cta.final,
+          "I want a website for my business",
+          "Ich möchte eine Unternehmenswebsite",
+        ),
+        floating: t(
+          base.cta.floating,
+          "Message us on WhatsApp",
+          "Schreiben Sie uns per WhatsApp",
+        ),
+      },
+    };
+  if (id === "tienda-online")
+    return {
+      ...common,
+      name: t(base.name, "Online Store", "Onlineshop"),
+      seo: {
+        title: t(
+          base.seo.title,
+          `Online stores for selling online | ${BRAND}`,
+          `Onlineshops für den Online-Verkauf | ${BRAND}`,
+        ),
+        description: t(
+          base.seo.description,
+          "We build your online store with a categorized catalog, shopping cart, WhatsApp orders and product management. Tell us what you sell and we'll prepare a proposal.",
+          "Wir erstellen Ihren Onlineshop mit kategorisiertem Katalog, Warenkorb, WhatsApp-Bestellungen und Produktverwaltung. Erzählen Sie uns von Ihrem Sortiment und erhalten Sie ein Angebot.",
+        ),
+        canonical: SITE_URL + path,
+      },
+      whatsapp: {
+        message: t(
+          base.whatsapp.message,
+          "Hello, I came from the Online Store campaign. I would like information about selling my products online.",
+          "Hallo, ich komme über die Onlineshop-Kampagne. Ich hätte gerne Informationen, wie ich meine Produkte online verkaufen kann.",
+        ),
+      },
+      cta: {
+        primary: t(
+          base.cta.primary,
+          "I want to sell online",
+          "Ich möchte online verkaufen",
+        ),
+        final: t(
+          base.cta.final,
+          "I want to sell online",
+          "Ich möchte online verkaufen",
+        ),
+        floating: t(
+          base.cta.floating,
+          "Let's talk on WhatsApp",
+          "Kontakt per WhatsApp",
+        ),
+      },
+    };
+  return {
+    ...common,
+    name: t(base.name, "Custom Software", "Individuelle Software"),
+    seo: {
+      title: t(
+        base.seo.title,
+        `Custom systems and automation | ${BRAND}`,
+        `Individuelle Systeme und Automatisierung | ${BRAND}`,
+      ),
+      description: t(
+        base.seo.description,
+        "Custom web systems, dashboards and automation that reduce manual work and centralize your business operations. Request an assessment.",
+        "Individuelle Websysteme, Dashboards und Automatisierung, um manuelle Arbeit zu reduzieren und Abläufe zu zentralisieren. Einschätzung anfragen.",
+      ),
+      canonical: SITE_URL + path,
+    },
+    whatsapp: {
+      message: t(
+        base.whatsapp.message,
+        "Hello, I came from the Custom Software campaign. I would like to assess a business process to develop a solution.",
+        "Hallo, ich komme über die Kampagne Individuelle Software. Ich möchte einen Unternehmensprozess prüfen lassen, um eine Lösung zu entwickeln.",
+      ),
+    },
+    cta: {
+      primary: t(
+        base.cta.primary,
+        "I want to assess my process",
+        "Ich möchte meinen Prozess prüfen lassen",
+      ),
+      final: t(
+        base.cta.final,
+        "I want to assess my process",
+        "Ich möchte meinen Prozess prüfen lassen",
+      ),
+      floating: t(
+        base.cta.floating,
+        "Request an assessment",
+        "Einschätzung anfragen",
+      ),
+    },
+  };
+}
+
+export function localizedService(id: CampaignId): {
+  name: string;
+  short: string;
+  path: string;
+} {
+  if (id === "web-para-negocios")
+    return {
+      name: t(
+        "Páginas web para negocios",
+        "Business websites",
+        "Unternehmenswebsites",
+      ),
+      short: t(
+        "Presencia profesional para negocios locales, consultorios y emprendedores.",
+        "Professional online presence for local businesses, practices and entrepreneurs.",
+        "Professioneller Online-Auftritt für lokale Betriebe, Praxen und Unternehmer.",
+      ),
+      path: localePath("/web-para-negocios"),
+    };
+  if (id === "tienda-online")
+    return {
+      name: t("Tiendas online", "Online stores", "Onlineshops"),
+      short: t(
+        "Catálogo, carrito y pedidos ordenados para vender por internet.",
+        "Catalog, cart and organized orders for online selling.",
+        "Katalog, Warenkorb und geordnete Bestellungen für den Online-Verkauf.",
+      ),
+      path: localePath("/tienda-online"),
+    };
+  return {
+    name: t(
+      "Sistemas a medida y automatización",
+      "Custom software and automation",
+      "Individuelle Systeme und Automatisierung",
+    ),
+    short: t(
+      "Sistemas web, dashboards e integraciones para reducir trabajo manual.",
+      "Web systems, dashboards and integrations to reduce manual work.",
+      "Websysteme, Dashboards und Integrationen zur Reduzierung manueller Arbeit.",
+    ),
+    path: localePath("/sistemas-a-medida"),
+  };
 }
