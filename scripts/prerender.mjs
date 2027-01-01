@@ -38,6 +38,15 @@ for(const p of seoPages){
 }
 for(const lang of ["en","de"]){await mkdir("dist/"+lang,{recursive:true});await writeFile("dist/"+lang+"/index.html",localizedHome(lang));}
 for(const p of details){await mkdir("dist"+p.path,{recursive:true});await writeFile("dist"+p.path+"/index.html",p.html);}
+// Disabled by default. Only the owner's verified GA4 measurement ID enables the consent UI.
+const gaId=process.env.BR_GA4_MEASUREMENT_ID || "";
+if(/^G-[A-Z0-9]{5,20}$/.test(gaId)){
+  for(const route of [...mainRoutes.map(([r])=>r),...seoPages.map(p=>p.path),...localizedRoutes,...details.map(p=>p.path)]){
+    const f="dist"+(route==="/"?"":route)+"/index.html";
+    const html=await readFile(f,"utf8");
+    await writeFile(f,html.replace("</body>",'<script src="/analytics-opt-in.js" data-ga-id="'+gaId+'" defer></script></body>'));
+  }
+}
 const routes=[...mainRoutes.map(([route])=>route),...seoPages.map(p=>p.path),...localizedRoutes,...details.map(p=>p.path)];
 await writeFile("dist/sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map(route=>`  <url><loc>${domain+route}</loc></url>`).join("\n")}\n</urlset>\n`);
 console.log(`Prerender + sitemap: ${routes.length} páginas públicas.`);

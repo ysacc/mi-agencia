@@ -5,6 +5,7 @@
   const baseRef = new URL(direct.href).searchParams.get("text").split("\n\nRef. ")[1];
   function send(text, location) {
     (window.dataLayer ||= []).push({event:"quote_prepared",cta_location:location,page_language:document.documentElement.lang,page:window.location.pathname});
+    window.gtag?.("event","quote_prepared",{cta_location:location});
     const url = new URL("https://wa.me/51928577224");
     url.searchParams.set("text", text + (baseRef ? "\n\nRef. " + baseRef : ""));
     window.location.assign(url.href);

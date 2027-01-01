@@ -5,3 +5,7 @@ La web no cuenta una visita, un formulario preparado ni un clic en WhatsApp como
 - Si ya hay una propiedad Google Analytics 4, configurar su ID real, con autorización/consentimiento aplicable y una política de privacidad. El proyecto hoy no carga GA4, GTM o píxel; `dataLayer` no es un informe persistente.
 - Al conectar el proveedor, medir `page_view`, `click_primary_cta`, `lead_start`, `quote_prepared` y `click_whatsapp` por página, campaña, adquisición e idioma. Ninguno representa envío efectivo. Registrar mensajes recibidos, cotizaciones y ventas manualmente.
 - Próxima auditoría: revisar fuente, página de entrada, consultas reales y tasa de conversión por campaña; no medir usuarios retrospectivamente.
+
+## Activación opcional GA4 (no activa por defecto)
+Cuando exista una propiedad autorizada, agregar su ID de medición real como variable de compilación `BR_GA4_MEASUREMENT_ID` en Vercel, sin cambiar planes. El script solo se incluye si el ID tiene formato GA4 válido, y no solicita Google hasta que el visitante pulse Aceptar. La opción Rechazar sigue visible en los tres idiomas. Se usa cola separada sin reenviar eventos anteriores al consentimiento.
+Antes de activar, publicar la política de privacidad y revisar las opciones de Medición mejorada de la propiedad: deshabilitar mediciones automáticas que puedan incluir URLs completas o formularios, anuncios y Google Signals. Comprobar Tag Assistant en los tres idiomas tras activar. No afirmar datos de producción sin esa verificación.
