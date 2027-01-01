@@ -105,6 +105,8 @@ test("estudio interactivo: cambia la solución y conserva un único estado activ
 });
 test("menú móvil: estado expandido, Escape y cierre al navegar", async () => {
   const toggle = document.querySelector(".menu-toggle");
+  const originalMatchMedia = window.matchMedia;
+  window.matchMedia = query => ({ ...originalMatchMedia(query), matches: query === "(max-width:1100px)" });
   await click(toggle);
   assert.equal(toggle.getAttribute("aria-expanded"), "true");
   await act(() =>
@@ -115,7 +117,8 @@ test("menú móvil: estado expandido, Escape y cierre al navegar", async () => {
       ),
   );
   assert.equal(toggle.getAttribute("aria-expanded"), "false");
-  assert.equal(document.activeElement, toggle);
+  assert.ok(document.activeElement === toggle, "Escape returns focus to mobile menu");
+  window.matchMedia = originalMatchMedia;
   await click(toggle);
   await click(document.querySelector('#main-nav a[href="#planes"]'));
   assert.equal(toggle.getAttribute("aria-expanded"), "false");

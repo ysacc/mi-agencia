@@ -33,7 +33,7 @@ export const seoPages = [
       ["Cotización sin agenda compleja", "Comenzamos con un formulario o enlace de WhatsApp que solicite la zona, el servicio deseado y la fecha preferida. La reserva queda pendiente hasta que tu equipo confirme el cupo; no se presenta una fecha como libre sin verificarla."],
       ["Si tu equipo necesita más control", "Se puede presupuestar un sistema de reservas, asignaciones, estados y seguimiento con permisos por rol. No es necesario añadir pagos o agenda automática en el primer lanzamiento si todavía estás validando demanda."],
       ["Prepara el brief", "Comparte los servicios, zonas reales, capacidad del equipo, condiciones de cancelación y medio de contacto. Validaremos qué publicar y qué debes seguir confirmando de forma manual."]
-    ],links:[["Caso Hogar en Calma","/casos/hogar-en-calma"],["Caso Rusbe Nails","/casos/rusbe-nails"],["Sistemas y automatización","/sistemas-a-medida"]]
+    ],links:[["Caso LimpiaGo","/casos/hogar-en-calma"],["Caso Rusbe Nails","/casos/rusbe-nails"],["Sistemas y automatización","/sistemas-a-medida"]]
   },
   {
     path:"/casos/miel-y-vainilla",
@@ -61,8 +61,8 @@ export const seoPages = [
   },
   {
   "path": "/casos/hogar-en-calma",
-  "title": "Caso Hogar en Calma: limpieza a domicilio y consultas",
-  "heading": "Hogar en Calma: del servicio a una solicitud de visita",
+  "title": "Caso LimpiaGo: limpieza a domicilio y consultas",
+  "heading": "LimpiaGo: del servicio a una solicitud de visita",
   "intro": "Proyecto publicado de limpieza a domicilio en Lima. Su web ofrece alternativas de mantenimiento, limpieza profunda y atención recurrente, organiza la información por servicio y distrito y facilita una consulta por WhatsApp. No mostramos cifras de reservas ni resultados no comprobados.",
   "sections": [
     [
@@ -82,7 +82,7 @@ export const seoPages = [
       "El mismo patrón funciona para mantenimiento, cuidado del hogar y servicios profesionales. Un panel de agenda, asignaciones o pagos se define por separado según la capacidad operativa."
     ]
   ],
-  "external": "https://hogarencalma.vercel.app/",
+  "external": "https://limpiago.lat/",
   "links": [
     [
       "Web para servicios y reservas",

@@ -1,5 +1,6 @@
 import React from "react";
 import { BRAND } from "../campaignConfig";
+import { useCampaign } from "../lib/campaignContext";
 import { withUtm } from "../../lib/utm";
 
 /**
@@ -10,7 +11,14 @@ import { withUtm } from "../../lib/utm";
  * (`/images/logo-og.jpg`) se generan a partir de `/images/logoempresa.png`.
  * Si cambia el logo, hay que regenerar esos derivados.
  */
-const CampaignHeader: React.FC = () => (
+const links: Record<string,[string,string]> = {
+  "/web-para-negocios":["/en/business-websites","/de/unternehmenswebseiten"],
+  "/tienda-online":["/en/online-stores","/de/online-shops"],
+  "/sistemas-a-medida":["/en/custom-software","/de/individuelle-software"],
+};
+const CampaignHeader: React.FC = () => {
+  const [en,de] = links[useCampaign().path] ?? ["/en","/de"];
+  return (
   <header className="cmp-header">
     <div className="cmp-container cmp-header-inner">
       <a
@@ -34,8 +42,10 @@ const CampaignHeader: React.FC = () => (
       <a className="cmp-header-back" href={withUtm("/")}>
         <span aria-hidden="true">←</span> Ir al sitio principal
       </a>
+      <span className="cmp-header-back" aria-label="Idioma"><a href={withUtm(en)} lang="en">EN</a> · <a href={withUtm(de)} lang="de">DE</a></span>
     </div>
   </header>
-);
+  );
+};
 
 export default CampaignHeader;

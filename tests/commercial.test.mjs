@@ -103,7 +103,7 @@ test("SEO: diecisiete páginas con contenido visible, canonical único y sitemap
   const service = graph["@graph"].find(node => node["@type"] === "Service");
   assert.deepEqual(service.hasOfferCatalog.itemListElement.map(offer => [offer.price, offer.priceCurrency]), [[149,"PEN"],[299,"PEN"],[599,"PEN"]]);
   assert.ok(graph["@graph"].some(node => node["@type"] === "FAQPage"));
-  assert.equal((sitemap.match(/<loc>/g) || []).length, paths.length);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, paths.length+28);
 });
 test("demos: páginas reales, navegación interna y aviso de ficción", () => {
   for (const name of ["studio", "food", "consulting"]) {

@@ -30,3 +30,19 @@ for(const lang of ["en","de"]){
   dom.window.close();
  });
 }
+
+test("28 localized service/case/industry pages have reciprocal hreflang, links and rewrite",async()=>{
+ const {details}=await import("../scripts/localized-detail.mjs");
+ const routes=JSON.parse(readFileSync("vercel.json","utf8")).rewrites;
+ const sitemap=readFileSync("dist/sitemap.xml","utf8");
+ assert.equal(details.length,28);
+ for (const entry of details) {
+  const localized=readFileSync("dist"+entry.path+"/index.html","utf8");
+  const parent=readFileSync("dist"+entry.es+"/index.html","utf8");
+  assert.ok(parent.includes('href="https://brdigitalsystem.online'+entry.path+'"'),entry.path);
+  assert.ok(localized.includes('href="https://brdigitalsystem.online'+entry.es+'"'),entry.path);
+  assert.ok(sitemap.includes("<loc>https://brdigitalsystem.online"+entry.path+"</loc>"),entry.path);
+  assert.ok(routes.some(r=>r.source===entry.path&&r.destination===entry.path+"/index.html"));
+  assert.ok(localized.includes('href="/'+entry.lang+'#quote"'));
+ }
+});
